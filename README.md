@@ -1,18 +1,17 @@
 # LIV Gaussian Mapping
 
-This is the project webpage for the [LIV-GSM website](https://S-Torin.github.io/project-point-line-livo).
+This repository hosts the [LIV-GSM project website](https://s-torin.github.io/project-liv-gsm/).
 
-If you find LIV-GSM useful for your work please cite:
-```
-@ARTICLE{liv-gsm,
-  author={Shi, Tong and Yu, Hai and Qian, Kun},
-  journal={},
-  title={LIV-GSM: Photo-Realistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map},
-  year={},
-  volume={},
-  number={},
-  pages={},
-  doi={}}
+If you use LIV-GSM in your work, please cite the [paper](https://doi.org/10.1109/JIOT.2026.3768186).
+
+```bibtex
+@article{liv-gsm,
+  author = {Shi, Tong and Zhou, Bo and Ma, Xudong and Qian, Kun},
+  title = {{LIV-GSM}: photorealistic {LiDAR-Inertial-Visual Gaussian Mapping} with a {Unified Hybrid Map}},
+  journal = {IEEE Internet of Things Journal},
+  year = {2026},
+  doi = {10.1109/JIOT.2026.3768186}
+}
 ```
 
 # Website License

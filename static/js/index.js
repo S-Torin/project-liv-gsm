@@ -1,78 +1,103 @@
-window.HELP_IMPROVE_VIDEOJS = false;
+function setupMapPlayer(media) {
+  const video = media.querySelector('video');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'map-play';
+  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path/></svg>';
+  const symbol = button.querySelector('path');
+  let failed = false;
+  let hideTimer;
 
-var INTERP_BASE = "./static/interpolation/stacked";
-var NUM_INTERP_FRAMES = 240;
-
-var interp_images = [];
-function preloadInterpolationImages() {
-  for (var i = 0; i < NUM_INTERP_FRAMES; i++) {
-    var path = INTERP_BASE + '/' + String(i).padStart(6, '0') + '.jpg';
-    interp_images[i] = new Image();
-    interp_images[i].src = path;
+  function updateButton() {
+    if (failed) {
+      button.setAttribute('aria-label', 'Retry playback');
+      symbol.setAttribute('d', 'M12 4a8 8 0 1 1-8 8h2a6 6 0 1 0 2-4.47L11 10H3V2l3.5 3.5A8 8 0 0 1 12 4Z');
+    } else if (video.paused) {
+      button.setAttribute('aria-label', video.ended ? 'Replay' : 'Play');
+      symbol.setAttribute('d', 'M6 3L21 12L6 21Z');
+    } else {
+      button.setAttribute('aria-label', 'Pause');
+      symbol.setAttribute('d', 'M5 4H10V20H5ZM14 4H19V20H14Z');
+    }
   }
-}
 
-function setInterpolationImage(i) {
-  var image = interp_images[i];
-  image.ondragstart = function () { return false; };
-  image.oncontextmenu = function () { return false; };
-  $('#interpolation-image-wrapper').empty().append(image);
-}
+  function hide() {
+    clearTimeout(hideTimer);
+    button.classList.remove('is-visible');
+  }
 
+  function reveal(briefly) {
+    clearTimeout(hideTimer);
+    button.classList.add('is-visible');
+    if (briefly) hideTimer = setTimeout(hide, 1100);
+  }
 
-$(document).ready(function () {
-  // Check for click events on the navbar burger icon
-  $(".navbar-burger").click(function () {
-    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
-    $(".navbar-burger").toggleClass("is-active");
-    $(".navbar-menu").toggleClass("is-active");
+  function hover(event) {
+    if (event.pointerType === 'mouse') reveal(!video.paused);
+  }
+  button.addEventListener('pointerenter', hover);
+  button.addEventListener('pointermove', hover);
+  button.addEventListener('pointerleave', hide);
+  button.addEventListener('focus', () => {
+    if (button.matches(':focus-visible')) reveal(!video.paused);
+  });
+  button.addEventListener('blur', hide);
 
+  function showRetry() {
+    failed = true;
+    updateButton();
+  }
+
+  button.addEventListener('click', event => {
+    if (failed) {
+      failed = false;
+      video.load();
+    }
+    if (video.paused) {
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') showRetry();
+      });
+    } else {
+      video.pause();
+    }
+    reveal(event.pointerType !== 'mouse' || !video.paused);
+  });
+  video.addEventListener('play', updateButton);
+  video.addEventListener('pause', updateButton);
+  video.addEventListener('ended', updateButton);
+  video.addEventListener('error', showRetry);
+
+  function suspend() {
+    if (!video.paused) video.pause();
+    hide();
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) suspend();
+  });
+  observer.observe(video);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) suspend();
   });
 
-  var options = {
-    slidesToScroll: 1,
-    slidesToShow: 3,
-    loop: true,
-    infinite: true,
-    autoplay: false,
-    autoplaySpeed: 3000,
-  }
+  updateButton();
+  media.append(button);
+  video.controls = false;
+}
 
-  // Initialize all div with carousel class
-  var carousels = bulmaCarousel.attach('.carousel', options);
-
-  // Loop on each carousel initialized
-  for (var i = 0; i < carousels.length; i++) {
-    // Add listener to  event
-    carousels[i].on('before:show', state => {
-      console.log(state);
-    });
-  }
-
-  // Access to bulmaCarousel instance of an element
-  var element = document.querySelector('#my-element');
-  if (element && element.bulmaCarousel) {
-    // bulmaCarousel instance is available as element.bulmaCarousel
-    element.bulmaCarousel.on('before-show', function (state) {
-      console.log(state);
-    });
-  }
-
-  /*var player = document.getElementById('interpolation-video');
-  player.addEventListener('loadedmetadata', function() {
-    $('#interpolation-slider').on('input', function(event) {
-      console.log(this.value, player.duration);
-      player.currentTime = player.duration / 100 * this.value;
-    })
-  }, false);*/
-  preloadInterpolationImages();
-
-  $('#interpolation-slider').on('input', function (event) {
-    setInterpolationImage(this.value);
+function setupBibtexCopy(button, code) {
+  const label = button.textContent;
+  let resetTimer;
+  button.hidden = false;
+  button.setAttribute('aria-live', 'polite');
+  button.addEventListener('click', async () => {
+    clearTimeout(resetTimer);
+    const copied = await navigator.clipboard?.writeText?.(code.textContent)
+      .then(() => true, () => false);
+    if (!copied) window.getSelection().selectAllChildren(code);
+    button.textContent = copied ? 'Copied' : 'Text selected — copy manually';
+    resetTimer = setTimeout(() => { button.textContent = label; }, 3000);
   });
-  setInterpolationImage(0);
-  $('#interpolation-slider').prop('max', NUM_INTERP_FRAMES - 1);
+}
 
-  bulmaSlider.attach();
-
-})
+setupMapPlayer(document.querySelector('#hybrid-map .map-media'));
+setupBibtexCopy(document.querySelector('.copy-bibtex'), document.getElementById('bibtex'));

@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b131c">
   <meta name="description"
     content="LIV-GSM: photorealistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map">
-  <meta name="keywords" content="LiDAR-Inertial-Visual Odometry, Point Line Feature, Direct Visual Odometry">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=1440, minimum-scale=0.1">
   <title>LIV-GSM: photorealistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map</title>
-  <link rel="icon" href="./static/images/cover/liv-gsm-dark.svg" type="image/svg+xml">
+  <link rel="icon" media="(prefers-color-scheme: light)" href="./static/images/cover/liv-gsm.svg" type="image/svg+xml">
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="./static/images/cover/liv-gsm-dark.svg" type="image/svg+xml">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L6PYDPEBZZ"></script>
   <script>
@@ -18,24 +21,30 @@
     gtag('config', 'G-L6PYDPEBZZ');
   </script>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="preload" href="./static/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./static/css/index.css">
   <link rel="stylesheet" href="./static/css/cover.css">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-  <script src="./static/js/video_comparison.js"></script>
+  <script defer src="./static/js/index.js"></script>
+  <script defer src="./static/js/contents.js"></script>
 </head>
 
-<body>
+<body id="top">
+  <nav class="page-contents" aria-label="Table of contents">
+    <ol>
+      <li><a href="#hybrid-map"><span><small>I</small> Unified Hybrid Map</span></a></li>
+      <li><a href="#overview"><span><small>II</small> Overview</span></a></li>
+      <li><a href="#methodology"><span><small>III</small> Methodology</span></a>
+        <ol>
+          <li><a href="#initialization"><span><small>III.A</small> Gaussian Initialization</span></a></li>
+          <li><a href="#frame-selection"><span><small>III.B</small> Training Frame Selection</span></a></li>
+          <li><a href="#geometric-consistency"><span><small>III.C</small> Geometric Consistency</span></a></li>
+        </ol>
+      </li>
+      <li><a href="#citation"><span><small>IV</small> Citation</span></a></li>
+    </ol>
+  </nav>
   <section class="publication-cover" aria-labelledby="title">
     <div id="stage">
       <div id="backdrop">
@@ -47,7 +56,10 @@
         <img id="grade" src="./static/images/cover/grade.png" alt="">
       </div>
       <header id="identity">
-        <img id="logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./static/images/cover/liv-gsm-dark.svg">
+          <img id="logo" src="./static/images/cover/liv-gsm.svg" alt="LIV-GSM">
+        </picture>
         <h1 id="title">photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
         <p id="authors">
           <span><a href="https://github.com/S-Torin/" target="_blank" rel="noopener">Tong Shi</a></span>
@@ -58,264 +70,163 @@
         <p id="journal">IEEE Internet of Things Journal</p>
       </header>
     </div>
-  </section>
 
-  <nav class="navbar" role="navigation" aria-label="main navigation">
-    <div class="navbar-brand">
-      <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
+    <nav class="cover-actions" aria-label="Publication resources">
+      <a class="cover-action" href="https://ieeexplore.ieee.org/document/11867129/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5Z"/>
+          <path d="M14 3v5h5M8.5 12h7m-7 4h5"/>
+        </svg>
+        Paper
       </a>
+      <button class="cover-action" type="button" popovertarget="code-note">
+        <i class="fab fa-github" aria-hidden="true"></i>
+        Code
+      </button>
+      <a class="cover-action" href="#hybrid-map">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <path fill="currentColor" stroke="none" d="M10 7.8v8.4l6.4-4.2Z"/>
+        </svg>
+        Video
+      </a>
+    </nav>
+    <div id="code-note" popover="auto" role="note" aria-label="Code availability">
+      <p>The LIV-GSM code is not yet publicly available.</p>
+      <a href="https://github.com/S-Torin" target="_blank" rel="noopener">S-Torin on GitHub</a>
     </div>
-    <div class="navbar-menu">
-      <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-        <a class="navbar-item" href="https://S-Torin.github.io" aria-label="Home">
-          <span class="icon">
-            <i class="fas fa-home"></i>
-          </span>
-        </a>
-        <div class="navbar-item has-dropdown is-hoverable">
-          <a class="navbar-link">More Research</a>
-          <div class="navbar-dropdown">
-            <a class="navbar-item" href="https://S-Torin.github.io/project-point-line-livo">Point-Line LIVO</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-full-width has-text-centered">
-            <p class="is-size-5 publication-authors">School of Automation, Southeast University</p>
-            <p class="is-size-6">Kun Qian is the corresponding author.</p>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <span class="link-block">
-                  <a href="#todo" class="external-link button is-normal is-rounded is-dark"
-                    style="opacity: 0.5; cursor: not-allowed;" title="Coming Soon" target="_blank">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="#todo" class="external-link button is-normal is-rounded is-dark"
-                    style="opacity: 0.5; cursor: not-allowed;" title="Coming Soon" target="_blank">
-                    <span class="icon"><i class="fas fa-video"></i></span>
-                    <span>Video</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://github.com/S-Torin/LIV-GSM" class="external-link button is-normal is-rounded is-dark"
-                    target="_blank">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="" class="external-link button is-normal is-rounded is-dark"
-                    style="opacity: 0.5; cursor: not-allowed;" title="Coming Soon">
-                    <span class="icon"><i class="fas fa-cube"></i></span>
-                    <span>Dataset</span>
-                  </a>
-                </span>
-              </div>
-            </div>
-
-            <div class="column has-text-centered" style="margin-top: -5px;">
-              <div style="display: flex; justify-content: center; align-items: flex-start; gap: 2.5%; width: 100%;">
-                <img src="./static/images/hmap1.png" alt="Hybrid Map"
-                  style="flex: 1; max-width: 44%; height: auto; object-fit: contain;">
-                <img src="./static/images/hmap2.png" alt="Hybrid Map"
-                  style="flex: 1; max-width: 55%; height: auto; object-fit: contain;">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <script>
+      if (!('showPopover' in HTMLElement.prototype)) {
+        const trigger = document.querySelector('[popovertarget="code-note"]');
+        const note = document.getElementById('code-note');
+        const setOpen = open => {
+          trigger.setAttribute('aria-expanded', String(open));
+          note.classList.toggle('is-open', open);
+        };
+        trigger.setAttribute('aria-controls', note.id);
+        setOpen(false);
+        trigger.addEventListener('click', () => setOpen(!note.classList.contains('is-open')));
+        document.addEventListener('click', event => {
+          if (!trigger.contains(event.target) && !note.contains(event.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && note.classList.contains('is-open')) {
+            setOpen(false);
+            trigger.focus();
+          }
+        });
+      }
+    </script>
   </section>
 
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <div class="notification has-text-weight-bold mb-6"
-            style="background: linear-gradient(135deg, #f5f9ff 0%, #e1edff 100%); border-left: 4px solid #002D72; font-size: 0.92rem;">
-            <div class="is-flex is-align-items-center">
-              <span class="icon is-large mr-3" style="color: #0072CE;">
-                <i class="fas fa-bolt"></i>
-              </span>
-              <div>
-                <strong style="color: #002D72;">TL;DR:</strong>
-                <span style="display: inline; white-space: normal; color: #333;">
-                  This work introduces <strong style="color: #002D72;">LIV-GSM</strong>, a real-time
-                  LiDAR-Inertial-Visual Gaussian mapping framework for photo-realistic reconstruction with enhanced
-                  novel view synthesis (NVS) generalization.
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              Comming Soon.
-            </p>
-          </div>
-        </div>
+  <section id="hybrid-map" aria-labelledby="hybrid-map-title">
+    <figure>
+      <figcaption>
+        <h2 id="hybrid-map-title">Unified Hybrid Map</h2>
+        <p id="hybrid-map-caption">The video presents a novel view rendered from the CBD1 reconstruction, demonstrating the spatial alignment among <strong>voxels</strong>, <strong>geometric ellipsoids</strong>, <strong>LiDAR points</strong>, and <strong>Gaussian ellipsoids</strong>.</p>
+      </figcaption>
+      <div class="map-media">
+        <video width="1920" height="1080" controls muted playsinline preload="none"
+          poster="./static/images/hybrid-map.webp" src="./static/videos/Unified-Hybrid-Map-web.mp4"
+          aria-label="Unified Hybrid Map" aria-describedby="hybrid-map-caption">
+          <a href="./static/videos/Unified-Hybrid-Map-web.mp4">Watch Unified Hybrid Map (MP4)</a>
+        </video>
       </div>
-    </div>
+    </figure>
   </section>
 
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3" style="margin-top: -30px;">Overview</h2>
-          <div class="column has-text-centered" style="margin-top: -5px;">
-            <img src="./static/images/overview1.png" alt="Overview Image"
-              style="max-width: 60%; height: auto; object-fit: contain;">
-          </div>
-          <div class="content has-text-justified">
-            <p style="margin-top: 10px;">
-              Comming Soon.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section id="overview" class="research-section" aria-labelledby="overview-title">
+    <h2 id="overview-title">System Overview</h2>
+    <p>Point-Line LIVO estimates the sensor pose from LiDAR scans, inertial measurements, and camera images.
+      LIV-GSM uses these poses to align LiDAR points and corrected images in a unified hybrid map.
+      Local surface geometry guides Gaussian initialization and training, while the images provide appearance information.</p>
+    <picture class="system-diagram">
+      <source media="(prefers-color-scheme: dark)" srcset="./static/images/research/overview-dark.webp">
+      <img src="./static/images/research/overview.webp" width="2880" height="816"
+        loading="lazy" decoding="async"
+        alt="Point-Line LIVO estimates poses and updates the voxel map. Surface samples initialize 3D Gaussians, which are trained using geometric constraints and selected camera views.">
+    </picture>
   </section>
 
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3" style="margin-top: -30px;">Method—Map Management and Gaussian Initialization</h2>
-          <div class="column has-text-centered" style="margin-top: -20px;">
-            <img src="./static/images/todo.png" alt="Map Management and Gaussian Initialization Method(Comming Soon)"
-              class="center">
-            <img src="./static/images/ablation-resolu_01.png" alt="Gaussian Initialization Ablation"
-              style="max-width: 60%; height: auto; object-fit: contain;" class=" center">
-          </div>
-          <div class="content has-text-justified">
-            <p style="margin-top: 10px;">
-              Comming Soon.
-            </p>
-          </div>
-        </div>
+  <section id="methodology" class="research-section" aria-labelledby="methodology-title">
+    <h2 id="methodology-title">Methodology</h2>
+    <p>The hybrid map guides where to place Gaussians, which images to train on, and how to keep the learned shapes aligned with measured surfaces.</p>
+
+    <article id="initialization" aria-labelledby="initialization-title">
+      <h3 id="initialization-title">Surfel-Guided Gaussian Initialization</h3>
+      <p>A single surface can cross several voxels, leaving samples stacked along the surface normal.
+        LIV-GSM uses local surface elements (surfels) to sample along the surface and reduce this stacking before initializing Gaussians.</p>
+      <div class="experiment">
+        <figure>
+          <img src="./static/images/research/voxel.webp" width="412" height="318" loading="lazy" decoding="async"
+            alt="Voxel samples form several layers along the surface normal.">
+          <figcaption>Voxel downsampling</figcaption>
+        </figure>
+        <figure>
+          <img src="./static/images/research/surfel.webp" width="412" height="318" loading="lazy" decoding="async"
+            alt="Surfel-guided samples follow the same surface in a thinner layer.">
+          <figcaption>Surfel-guided downsampling</figcaption>
+        </figure>
       </div>
-    </div>
+    </article>
+
+    <article id="frame-selection" aria-labelledby="frame-selection-title">
+      <h3 id="frame-selection-title">Covisibility-Aware Training Frame Selection</h3>
+      <p>LIV-GSM prioritizes training frames that share visible map regions with the current view.
+        At frame 1163 of the HKU1 sequence, this strategy fills in the newly visible path and lawn faster than random sampling during online mapping.</p>
+      <div class="experiment">
+        <figure>
+          <img src="./static/images/research/random.webp" width="640" height="512" loading="lazy" decoding="async"
+            alt="The foreground path is blurred and a wide gap remains at the lower right of the lawn.">
+          <figcaption>Random frame selection</figcaption>
+        </figure>
+        <figure>
+          <img src="./static/images/research/covisible.webp" width="640" height="512" loading="lazy" decoding="async"
+            alt="More paving stones and grass are visible in the same foreground, with a smaller gap at the edge.">
+          <figcaption>Covisibility-aware frame selection</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="geometric-consistency" aria-labelledby="geometric-consistency-title">
+      <h3 id="geometric-consistency-title">Geometric Consistency Loss</h3>
+      <p>LIV-GSM constrains the normal, position, and scale of each Gaussian using local surface geometry.
+        In this novel view of a shop sign, removing the scale constraint blurs the lettering. With all three constraints, the individual strokes remain distinct.</p>
+      <div class="experiment">
+        <figure>
+          <img src="./static/images/research/no-scale.webp" width="640" height="512" loading="lazy" decoding="async"
+            alt="The middle letters on the orange shop sign blur together.">
+          <figcaption>Without the scale constraint</figcaption>
+        </figure>
+        <figure>
+          <img src="./static/images/research/constrained.webp" width="640" height="512" loading="lazy" decoding="async"
+            alt="The same sign has distinct letter strokes and a clearly defined circular emblem.">
+          <figcaption>Normal, position, and scale constraints</figcaption>
+        </figure>
+      </div>
+    </article>
   </section>
 
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3" style="margin-top: -30px;">Method—Covisable-Aware Training Frame Selection</h2>
-          <div class="column has-text-centered" style="margin-top: -20px;">
-            <img src="./static/images/todo.png" alt="Training Frame Selection Method(Comming Soon)" class="center">
-            <img src="./static/images/ablation-covis_01.png" alt="Training Frame Selection Ablation"
-              style="max-width: 60%; height: auto; object-fit: contain;" class=" center">
-          </div>
-          <div class="content has-text-justified">
-            <p style="margin-top: 10px;">
-              Comming Soon.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3" style="margin-top: -30px;">Method—Geometric Regularization</h2>
-          <div class="column has-text-centered" style="margin-top: -20px;">
-            <img src="./static/images/todo.png" alt="Geometric Regularization Method(Comming Soon)" class="center">
-            <img src="./static/images/ablation-geo-ellipsoid_01.png" alt="Geometric Regularization Ablation"
-              style="max-width: 60%; height: auto; object-fit: contain;" class=" center">
-          </div>
-          <div class="content has-text-justified">
-            <p style="margin-top: 10px;">
-              Comming Soon.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3" style="margin-top: -30px;">Rendering Experiments on In sequence and Novel Views</h2>
-          <div class="column has-text-centered" style="margin-top: 5px;">
-            <img src="./static/images/compare-mapping_01.png" alt="Mapping Image"
-              style="max-width: 100%; height: auto; object-fit: contain;" class="center">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3" style="margin-top: -30px;">Ablation Study</h2>
-          <div class="column has-text-centered" style="margin-top: 5px;">
-            <img src="./static/images/ablation-geo_01.png" alt="Ablation Image"
-              style="max-width: 100%; height: auto; object-fit: contain;" class="center">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@ARTICLE{liv-gsm,
-  author={Shi, Tong and Yu, Hai and Qian, Kun},
-  journal={},
-  title={LIV-GSM: Photo-Realistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map},
-  year={},
-  volume={},
-  number={},
-  pages={},
-  doi={}
+  <section id="citation" class="research-section" aria-labelledby="citation-title">
+    <h2 id="citation-title">Citation</h2>
+    <p>T. Shi, B. Zhou, X. Ma, and K. Qian, “LIV-GSM: photorealistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map,”
+      <cite>IEEE Internet of Things Journal</cite>, 2026. <a href="https://doi.org/10.1109/JIOT.2026.3768186">doi: 10.1109/JIOT.2026.3768186</a>.</p>
+    <div class="bibtex">
+      <button type="button" class="copy-bibtex" hidden>Copy BibTeX</button>
+      <pre><code id="bibtex">@article{liv-gsm,
+  author = {Shi, Tong and Zhou, Bo and Ma, Xudong and Qian, Kun},
+  title = {{LIV-GSM}: photorealistic {LiDAR-Inertial-Visual Gaussian Mapping} with a {Unified Hybrid Map}},
+  journal = {IEEE Internet of Things Journal},
+  year = {2026},
+  doi = {10.1109/JIOT.2026.3768186}
 }</code></pre>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This website is licensed under a <a rel="license"
-                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-                Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-            <p>
-              This website template is from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
-              We sincerely thank <a href="https://keunhong.com/">Keunhong Park</a> for developing and open-sourcing this
-              template.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <footer>
+    <p>Website licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      Adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies template</a> by <a href="https://keunhong.com/">Keunhong Park</a>.</p>
+    <a href="#top">Back to top</a>
   </footer>
 </body>
 
