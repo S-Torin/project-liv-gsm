@@ -1,0 +1,132 @@
+.publication-cover {
+  background: #0b131c;
+  color: #fff;
+  line-height: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+@media (orientation: landscape) {
+  .publication-cover {
+    min-height: 100vh;
+  }
+}
+
+.publication-cover #stage {
+  position: relative;
+  width: min(100%, 100vh * 16 / 9);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  font-synthesis: none;
+  white-space: nowrap;
+  --serif: "Iowan Old Style", Charter, Georgia, serif;
+  --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+#stage :is(#backdrop, #identity, #scene, #grade) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* All positions scale with the full 3840 × 2160 camera frame. */
+#stage :is(#backdrop, #identity) {
+  --px: calc(100cqw / 3840);
+}
+
+#stage #backdrop {
+  isolation: isolate;
+}
+
+#stage .caption {
+  position: absolute;
+  left: calc(var(--axis) * var(--px));
+  transform: translateX(-50%);
+  font: 400 calc(94 * var(--px))/1.12 var(--serif);
+  letter-spacing: -.025em;
+  color: #efeeeb;
+}
+
+#stage :is(#vox, #lidar) {
+  --axis: 656;
+  color: #faf9f5;
+}
+
+#stage :is(#geom, #gauss) {
+  --axis: 3340;
+}
+
+#stage :is(#vox, #geom) {
+  top: calc(408 * var(--px));
+}
+
+#stage :is(#lidar, #gauss) {
+  top: calc(1582 * var(--px));
+}
+
+#stage #grade {
+  pointer-events: none;
+}
+
+#stage #identity {
+  font-family: var(--serif);
+  text-align: center;
+  pointer-events: none;
+}
+
+#stage #logo {
+  position: absolute;
+  left: calc(1297 * var(--px));
+  top: calc(558 * var(--px));
+  width: calc(1244 * var(--px));
+  height: auto;
+}
+
+#stage :is(#title, #authors, #journal) {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-shadow: 0 calc(2 * var(--px)) calc(7 * var(--px)) rgb(5 10 16 / 24%);
+}
+
+#stage #title {
+  top: calc(948 * var(--px));
+  font-size: calc(94 * var(--px));
+  font-weight: 400;
+  line-height: calc(112 * var(--px));
+  letter-spacing: -.025em;
+}
+
+#stage #title strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+#stage #authors {
+  top: calc(1230 * var(--px));
+  display: flex;
+  justify-content: center;
+  gap: calc(80 * var(--px));
+  font: 400 calc(58 * var(--px))/1 var(--sans);
+}
+
+#stage #authors a {
+  color: inherit;
+  pointer-events: auto;
+}
+
+#stage #authors a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+#stage #journal {
+  top: calc(1324 * var(--px));
+  font-size: calc(58 * var(--px));
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: .002em;
+}
