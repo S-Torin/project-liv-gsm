@@ -3,15 +3,13 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b131c">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b131c">
   <meta name="description"
     content="LIV-GSM: photorealistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map">
   <meta name="viewport" content="width=1440, minimum-scale=0.1">
   <title>LIV-GSM: photorealistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map</title>
-  <link rel="icon" media="(prefers-color-scheme: light)" href="./static/images/cover/liv-gsm.svg" type="image/svg+xml">
-  <link rel="icon" media="(prefers-color-scheme: dark)" href="./static/images/cover/liv-gsm-dark.svg" type="image/svg+xml">
+  <link rel="icon" href="./static/images/cover/liv-gsm-dark.svg" type="image/svg+xml">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L6PYDPEBZZ"></script>
   <script>
@@ -56,10 +54,7 @@
         <img id="grade" src="./static/images/cover/grade.png" alt="">
       </div>
       <header id="identity">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./static/images/cover/liv-gsm-dark.svg">
-          <img id="logo" src="./static/images/cover/liv-gsm.svg" alt="LIV-GSM">
-        </picture>
+        <img id="logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
         <h1 id="title">photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
         <p id="authors">
           <span><a href="https://github.com/S-Torin/" target="_blank" rel="noopener">Tong Shi</a></span>
@@ -140,12 +135,9 @@
     <p>Point-Line LIVO estimates the sensor pose from LiDAR scans, inertial measurements, and camera images.
       LIV-GSM uses these poses to align LiDAR points and corrected images in a unified hybrid map.
       Local surface geometry guides Gaussian initialization and training, while the images provide appearance information.</p>
-    <picture class="system-diagram">
-      <source media="(prefers-color-scheme: dark)" srcset="./static/images/research/overview-dark.webp">
-      <img src="./static/images/research/overview.webp" width="2880" height="816"
-        loading="lazy" decoding="async"
-        alt="Point-Line LIVO estimates poses and updates the voxel map. Surface samples initialize 3D Gaussians, which are trained using geometric constraints and selected camera views.">
-    </picture>
+    <img class="system-diagram" src="./static/images/research/overview-dark.webp" width="2880" height="816"
+      loading="lazy" decoding="async"
+      alt="Point-Line LIVO estimates poses and updates the voxel map. Surface samples initialize 3D Gaussians, which are trained using geometric constraints and selected camera views.">
   </section>
 
   <section id="methodology" class="research-section" aria-labelledby="methodology-title">
