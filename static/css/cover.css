@@ -134,7 +134,7 @@
 
 .cover-action:is(:hover, :focus-visible) {
   background: #fffef7;
-  color: #0b1622;
+  color: #000;
 }
 
 .cover-action:focus-visible {

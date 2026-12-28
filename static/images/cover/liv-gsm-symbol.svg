@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="LIV-GSM">
+<style>
+  svg { color: #000; }
+  @media (prefers-color-scheme: dark) {
+    svg { color: #F6FBFF; }
+  }
+</style>
+<defs>
+<linearGradient id="k3disun" x1="0" y1="0" x2=".43" y2="1"><stop stop-color="#FFD055"/><stop offset=".52" stop-color="#FF8F34"/><stop offset="1" stop-color="#FF6245"/></linearGradient>
+<linearGradient id="k3disea" x1=".83" y1="0" x2=".25" y2="1"><stop stop-color="#56F0DE"/><stop offset="1" stop-color="#26B9E9"/></linearGradient>
+</defs>
+<path fill="url(#k3disun)" d="M86 17C71 71 39 108 5 147Q31 134 69 134Z"/>
+<path fill="url(#k3disea)" d="M121 33Q161 57 177 114Q145 108 107 129Z"/>
+<path fill="currentColor" d="M97 13L115 1L95 138H164L151 157H76Z"/>
+<path fill="currentColor" d="M9 162C65 194 120 155 186 166C142 166 77 212 9 162Z"/>
+</svg>
