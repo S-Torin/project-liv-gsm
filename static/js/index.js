@@ -64,7 +64,10 @@ function setupMapPlayer(media) {
   });
   video.addEventListener('play', updateButton);
   video.addEventListener('pause', updateButton);
-  video.addEventListener('ended', updateButton);
+  video.addEventListener('ended', () => {
+    video.load();
+    updateButton();
+  });
   video.addEventListener('error', showRetry);
 
   function suspend() {
