@@ -167,3 +167,33 @@ function setupBookCover() {
 }
 
 setupBookCover();
+
+const researchSwitcher = document.querySelector('.research-switcher');
+if (researchSwitcher) {
+  const researchToggle = researchSwitcher.querySelector('.research-toggle');
+  const setResearchOpen = (open) => {
+    researchSwitcher.toggleAttribute('data-open', open);
+    researchToggle.setAttribute('aria-expanded', String(open));
+  };
+  researchSwitcher.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') setResearchOpen(true);
+  });
+  researchSwitcher.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') setResearchOpen(false);
+  });
+  researchToggle.addEventListener('click', () => {
+    setResearchOpen(!researchSwitcher.hasAttribute('data-open'));
+  });
+  researchSwitcher.addEventListener('focusout', (event) => {
+    if (!researchSwitcher.contains(event.relatedTarget)) setResearchOpen(false);
+  });
+  researchSwitcher.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && researchSwitcher.hasAttribute('data-open')) {
+      setResearchOpen(false);
+      researchToggle.focus();
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!researchSwitcher.contains(event.target)) setResearchOpen(false);
+  });
+}

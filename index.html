@@ -58,6 +58,24 @@
       <div class="cover-visual">
         <img id="cover-art" class="cover-art" src="./static/images/cover/cover-art.webp" width="3840" height="2160"
           alt="CBD1 map scene labeled with Voxels, Geometric Ellipsoids, LiDAR Points, and Gaussian Ellipsoids." fetchpriority="high">
+        <nav class="research-switcher" aria-label="Our Research">
+          <button type="button" class="research-toggle" aria-expanded="false" aria-controls="other-research-menu">
+            <span>Our Research</span>
+            <svg class="research-chevrons" viewBox="0 0 24 28" aria-hidden="true"><path d="M5 6.5 12 13.5 19 6.5M5 15 12 22 19 15"/></svg>
+          </button>
+          <div class="research-menu" id="other-research-menu">
+            <div class="research-menu-panel">
+              <div class="research-links">
+                <a class="research-link" href="./" target="_blank" rel="noopener">
+                  <img src="./static/images/cover/liv-gsm-dark.svg" width="704" height="192" alt="LIV-GSM">
+                </a>
+                <a class="research-link" href="https://geocomp-gs.github.io/" target="_blank" rel="noopener">
+                  <img src="./static/images/cover/geocomp-gs.svg" width="896" height="172" alt="GeoComp-GS">
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
         <div id="identity" class="cover-overlay">
           <img id="logo" class="cover-logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
           <h1 id="title" class="cover-title">photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
@@ -119,7 +137,7 @@
     <figure>
       <figcaption>
         <h2 id="hybrid-map-title">Unified Hybrid Map</h2>
-        <p id="hybrid-map-caption">The video presents a novel view rendered from the CBD1 reconstruction, demonstrating the spatial alignment among <strong>voxels</strong>, <strong>geometric ellipsoids</strong>, <strong>LiDAR points</strong>, and <strong>Gaussian ellipsoids</strong>.</p>
+        <p id="hybrid-map-caption">The video illustrates the online Gaussian mapping process on the CBD1 sequence. It presents a unified hybrid map that spatially aligns <strong>voxels</strong>, <strong>LiDAR points</strong>, <strong>geometric ellipsoids</strong>, and <strong>Gaussian ellipsoids</strong>. During online training, the geometric consistency loss regularizes the normals, positions, and scales of the Gaussian ellipsoids using their corresponding geometric ellipsoids, thereby improving the cross-view rendering consistency of the Gaussian reconstruction.</p>
       </figcaption>
       <div class="map-media">
         <video width="1920" height="1080" controls muted playsinline preload="none"
