@@ -19,6 +19,15 @@
     gtag('config', 'G-L6PYDPEBZZ');
   </script>
 
+  <script>
+    (function () {
+      var width = window.innerWidth;
+      var scale = window.visualViewport ? window.visualViewport.scale : 1;
+      var forcedMobile = Math.abs(width - 1440) < 2 && scale < 0.85;
+      document.documentElement.classList.toggle('cover-desktop', width >= 900 && !forcedMobile);
+    })();
+  </script>
+
   <link rel="preload" href="./static/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./static/css/index.css">
   <link rel="stylesheet" href="./static/css/cover.css">
@@ -44,59 +53,36 @@
       <li><a href="#citation"><span><small>IV</small> Citation</span></a></li>
     </ol>
   </nav>
-  <section class="publication-cover" aria-labelledby="title">
-    <div id="stage">
-      <div id="backdrop">
-        <img id="scene" src="./static/images/cover/background.jpg" alt="" fetchpriority="high">
-        <span class="caption" id="vox">Voxels</span>
-        <span class="caption" id="geom">Geometric Ellipsoids</span>
-        <span class="caption" id="lidar">LiDAR Points</span>
-        <span class="caption" id="gauss">Gaussian Ellipsoids</span>
-        <img id="grade" src="./static/images/cover/grade.png" alt="">
+  <div class="cover-curtain">
+    <section class="publication-cover" aria-labelledby="title">
+      <div class="cover-visual">
+        <img id="cover-art" class="cover-art" src="./static/images/cover/cover-art.webp" width="3840" height="2160"
+          alt="CBD1 map scene labeled with Voxels, Geometric Ellipsoids, LiDAR Points, and Gaussian Ellipsoids." fetchpriority="high">
+        <div id="identity" class="cover-overlay">
+          <img id="logo" class="cover-logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
+          <h1 id="title" class="cover-title">photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
+          <nav class="cover-actions" aria-label="Publication resources">
+            <a class="cover-action" href="https://ieeexplore.ieee.org/document/11867129/" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM13.5 3.8v4.7h4.3M9 12h6M9 15.5h6"/></svg>Paper
+            </a>
+            <button class="cover-action" type="button" popovertarget="code-note">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="19" r="2.5"/><path d="M7 7.5v9m10-6c0 4.5-5.2 5.8-10 5.8"/></svg>Code
+            </button>
+            <a class="cover-action" href="#hybrid-map">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>Video
+            </a>
+          </nav>
+        </div>
       </div>
-      <header id="identity">
-        <img id="logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
-        <h1 id="title">photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
-        <p id="authors">
-          <span><a href="https://github.com/S-Torin/" target="_blank" rel="noopener">Tong Shi</a></span>
-          <span>Bo Zhou</span>
-          <span>Xudong Ma</span>
-          <span>Kun Qian</span>
-        </p>
-        <p id="journal">IEEE Internet of Things Journal</p>
-      </header>
-      <nav class="cover-actions" aria-label="Publication resources">
-        <a class="cover-action" href="https://ieeexplore.ieee.org/document/11867129/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5Z"/>
-            <path d="M14 3v5h5M8.5 12h7m-7 4h5"/>
-          </svg>
-          Paper
-        </a>
-        <button class="cover-action" type="button" popovertarget="code-note">
-          <i class="fab fa-github" aria-hidden="true"></i>
-          Code
+      <div class="cover-scroll-row">
+        <button class="cover-scroll" type="button">
+          <svg class="cover-scroll-chevrons" viewBox="0 0 24 28" aria-hidden="true"><path d="M5 6.5 12 13.5 19 6.5M5 15 12 22 19 15"/></svg>
+          <span>scroll down</span>
         </button>
-        <a class="cover-action" href="#hybrid-map">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5"/>
-            <path fill="currentColor" stroke="none" d="M10 7.8v8.4l6.4-4.2Z"/>
-          </svg>
-          Video
-        </a>
-      </nav>
-      <button class="cover-scroll" type="button" aria-label="Scroll down">
-        <span>Scroll down</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-    </div>
-  </section>
-
-  <div id="code-note" popover="auto" role="note" aria-label="Code availability">
-    <p>The LIV-GSM code is not yet publicly available.</p>
-    <a href="https://github.com/S-Torin" target="_blank" rel="noopener">S-Torin on GitHub</a>
+      </div>
+    </section>
   </div>
-
+  <div class="cover-spacer" aria-hidden="true"></div>
   <main id="main-content" tabindex="-1">
   <header class="paper-masthead">
     <img class="masthead-logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
@@ -230,12 +216,16 @@
     </div>
   </section>
 
-  <footer>
-    <p>Website licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-      Adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies template</a> by <a href="https://keunhong.com/">Keunhong Park</a>.</p>
-    <a href="#top">Back to top</a>
-  </footer>
   </main>
+
+  <footer class="paper-footer">
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
+
+  <div id="code-note" popover="auto" role="note" aria-label="Code availability">
+    <p>The LIV-GSM code is not yet publicly available.</p>
+    <a href="https://github.com/S-Torin" target="_blank" rel="noopener">S-Torin on GitHub</a>
+  </div>
 
   <script>
     if (!('showPopover' in HTMLElement.prototype)) {

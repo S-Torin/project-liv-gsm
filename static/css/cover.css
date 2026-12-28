@@ -1,186 +1,147 @@
+.cover-curtain {
+  position: relative;
+  z-index: 4;
+}
+
+.cover-spacer,
+.cover-scroll-row {
+  display: none;
+}
+
 .publication-cover,
 #code-note {
   --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .publication-cover {
+  --serif: "Iowan Old Style", Charter, Georgia, serif;
+  --u: min(1vw, 1.7777778vh);
   position: relative;
-  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   background: #000;
   color: #fff;
+  font-synthesis: none;
   line-height: normal;
   text-rendering: auto;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
 }
 
-.publication-cover #stage {
+.cover-visual {
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  container-type: inline-size;
-  font-synthesis: none;
-  white-space: nowrap;
-  --serif: "Iowan Old Style", Charter, Georgia, serif;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
-#stage :is(#backdrop, #identity, #scene, #grade) {
+.cover-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-/* All positions scale with the full 3840 × 2160 camera frame. */
-#stage :is(#backdrop, #identity) {
-  --px: calc(100cqw / 3840);
-}
-
-#stage #backdrop {
-  isolation: isolate;
-}
-
-#stage .caption {
-  position: absolute;
-  left: calc(var(--axis) * var(--px));
-  transform: translateX(-50%);
-  font: 400 calc(94 * var(--px))/1.12 var(--serif);
-  letter-spacing: -.025em;
-  color: #efeeeb;
-}
-
-#stage :is(#vox, #lidar) {
-  --axis: 656;
-  color: #faf9f5;
-}
-
-#stage :is(#geom, #gauss) {
-  --axis: 3340;
-}
-
-#stage :is(#vox, #geom) {
-  top: calc(408 * var(--px));
-}
-
-#stage :is(#lidar, #gauss) {
-  top: calc(1582 * var(--px));
-}
-
-#stage #grade {
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
   pointer-events: none;
 }
 
-#stage #identity {
-  font-family: var(--serif);
+@media (min-aspect-ratio: 168/100) {
+  .cover-art {
+    object-fit: cover;
+  }
+}
+
+.cover-overlay {
+  position: absolute;
+  container-type: size;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   pointer-events: none;
 }
 
-#stage #logo {
-  position: absolute;
-  left: calc(1297 * var(--px));
-  top: calc(558 * var(--px));
-  width: calc(1244 * var(--px));
+.cover-logo {
+  display: block;
+  width: calc(32.4 * var(--u));
+  max-width: 70%;
   height: auto;
+  margin: 0 0 calc(1.5 * var(--u));
 }
 
-#stage :is(#title, #authors, #journal) {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  text-shadow: 0 calc(2 * var(--px)) calc(7 * var(--px)) rgb(5 10 16 / 24%);
-}
-
-#stage #title {
-  top: calc(948 * var(--px));
-  font-size: calc(94 * var(--px));
-  font-weight: 400;
-  line-height: calc(112 * var(--px));
+.cover-title {
+  margin: 0 0 calc(2.6 * var(--u));
+  color: #fff;
+  font: 400 calc(2.448 * var(--u))/1.19 var(--serif);
   letter-spacing: -.025em;
+  white-space: nowrap;
+  text-shadow: 0 calc(.14 * var(--u)) calc(.49 * var(--u)) rgb(5 10 16 / 24%);
 }
 
-#stage #title strong {
+.cover-title strong {
   color: inherit;
   font-weight: 700;
 }
 
-#stage #authors {
-  top: calc(1230 * var(--px));
-  display: flex;
-  justify-content: center;
-  gap: calc(80 * var(--px));
-  font: 400 calc(58 * var(--px))/1 var(--sans);
-}
-
-#stage #authors a {
-  color: inherit;
-  pointer-events: auto;
-}
-
-#stage #authors a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-}
-
-#stage #journal {
-  top: calc(1324 * var(--px));
-  font-size: calc(58 * var(--px));
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: .002em;
-}
-
 .cover-actions {
-  position: absolute;
-  top: 39.8cqw;
-  width: 100%;
-  transform: translateY(-50%);
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 1cqw;
-  font: 500 1.12cqw/1.2 var(--sans);
+  align-items: center;
+  gap: min(.8cqw, 1.3cqh);
+  font-size: min(1.16cqw, 2cqh);
+  font-weight: 500;
+  line-height: 1.2;
+  pointer-events: auto;
+  max-width: 94%;
 }
 
 .cover-action {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: .48em;
-  min-width: 6.4em;
-  min-height: calc(44 * 100cqw / 1440);
-  padding: .62em .82em;
+  gap: .38em;
+  padding: .58em 1em;
+  border: 1px solid rgb(255 255 255 / 44%);
+  border-radius: 100px;
+  background: rgb(8 9 11 / 58%);
+  color: inherit;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 .12em .55em #0005;
   font: inherit;
-  color: #fff;
-  background: rgb(0 0 0 / 86%);
-  border: 1px solid rgb(255 255 255 / 56%);
-  border-radius: 2em;
   cursor: pointer;
 }
 
-.cover-action svg {
-  width: 1.14em;
-  height: 1.14em;
+.cover-action .icon {
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -.16em;
   fill: none;
   stroke: currentColor;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.8;
 }
 
-.cover-action svg.fa-github {
-  fill: currentColor;
-  stroke: none;
+.cover-action:is(:hover, :focus-visible) {
+  background: #fffef7;
+  color: #0b1622;
 }
 
-.cover-action:hover,
-.cover-action:focus-visible,
-body:has(#code-note:is(:popover-open, .is-open)) :is(.cover-action, .masthead-action)[popovertarget] {
-  color: #fff;
-  background: #000;
-  border-color: #fff;
+.cover-action:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
 }
 
-.cover-action:focus-visible,
 #code-note a:focus-visible {
   outline: 3px solid #ffcf69;
   outline-offset: 3px;
@@ -235,84 +196,144 @@ body:has(#code-note:is(:popover-open, .is-open)) :is(.cover-action, .masthead-ac
     margin: .75rem auto;
   }
 
-  html.book-cover.cover-open #code-note {
+  html.cover-open #code-note {
     position-anchor: --code-masthead;
   }
 }
 
 .cover-scroll {
-  display: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: 500 13px/1.2 'DM Sans', system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-shadow: 0 1px 4px #000, 0 0 10px #000;
+  transition: translate .2s ease;
 }
 
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  html.book-cover .publication-cover {
-    position: fixed;
-    inset: 0;
-    z-index: 4;
-    width: auto;
-    height: auto;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    background: #000;
-  }
+.cover-scroll:hover {
+  translate: 0 3px;
+}
 
-  html.book-cover #stage {
-    width: min(100%, calc(100vh * 16 / 9));
-    width: min(100%, calc(100dvh * 16 / 9));
-    max-width: 100%;
-    margin: 0;
-  }
+.cover-scroll:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
 
-  html.book-cover:not(.cover-open) .cover-scroll {
-    position: absolute;
-    left: 50%;
-    bottom: 2.2cqw;
-    transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    gap: .45em;
-    padding: .6em 1em;
-    border: 1px solid rgb(255 255 255 / 48%);
-    border-radius: 2em;
-    color: #fff;
-    background: rgb(0 0 0 / 78%);
-    font: 500 1cqw/1.2 var(--sans);
-    cursor: pointer;
-  }
+.cover-scroll-chevrons {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px #000);
+  transition: translate .2s ease;
+}
 
-  .cover-scroll svg {
-    width: 1.2em;
-    height: 1.2em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+.cover-scroll:hover .cover-scroll-chevrons {
+  translate: 0 2px;
+}
 
-  html.book-cover:not(.cover-open) .cover-scroll:hover {
-    background: #000;
-    border-color: #fff;
-  }
+html.cover-desktop .cover-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
 
-  .cover-scroll:focus-visible {
-    outline: 3px solid #ffcf69;
-    outline-offset: 3px;
-  }
+html.cover-desktop .cover-spacer {
+  display: block;
+  height: 100vh;
+  height: 100svh;
+}
 
-  @media (prefers-reduced-motion: no-preference) {
-    html.book-cover .publication-cover {
-      transition: opacity .42s ease;
+html.cover-desktop .publication-cover {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+html.cover-desktop .cover-scroll-row {
+  flex: none;
+  height: clamp(44px, 6.6svh, 62px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+html.cover-desktop .cover-spacer + #main-content {
+  visibility: hidden;
+}
+
+html.cover-desktop.cover-manual.cover-open .cover-curtain {
+  visibility: hidden;
+}
+
+html.cover-desktop.cover-manual.cover-open .cover-spacer + #main-content {
+  visibility: visible;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.cover-desktop .cover-curtain {
+      animation: cover-vanish linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+      animation-range: 0 100svh;
+    }
+
+    html.cover-desktop .publication-cover {
+      height: 100%;
+      transform-origin: center;
+      animation: cover-dissolve linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+      animation-range: 0 100svh;
+      will-change: transform, opacity, filter;
+    }
+
+    html.cover-desktop .cover-spacer + #main-content {
+      visibility: hidden;
+      animation: paper-arrive linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+      animation-range: 0 100svh;
+    }
+
+    @keyframes cover-vanish {
+      0%, 99.99% { visibility: visible; }
+      100% { visibility: hidden; }
+    }
+
+    @keyframes cover-dissolve {
+      0% { opacity: 1; filter: blur(0); transform: scale(1); }
+      55% { opacity: .82; filter: blur(2.5px); transform: scale(1.017); }
+      100% { opacity: 0; filter: blur(18px); transform: scale(1.045); }
+    }
+
+    @keyframes paper-arrive {
+      0%, 99.99% { visibility: hidden; opacity: 0; }
+      100% { visibility: visible; opacity: 1; }
     }
   }
+}
 
-  html.book-cover.cover-leaving .publication-cover {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  html.book-cover.cover-open .publication-cover {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .cover-scroll,
+  .cover-scroll-chevrons {
+    transition: none;
   }
 }

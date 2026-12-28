@@ -35,17 +35,13 @@ html {
   display: none;
 }
 
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  #main-content:not([data-touch]) {
+html.cover-desktop {
+  #main-content {
     max-width: 1016px;
     margin-inline: auto;
   }
 
-  html.book-cover:not(.cover-open) .page-contents a {
-    pointer-events: auto;
-  }
-
-  html.book-cover.cover-open .paper-masthead {
+  .paper-masthead {
     display: block;
     padding: 56px 0 40px;
     text-align: center;
@@ -155,24 +151,26 @@ html {
   }
 }
 
-html.book-cover:not(.cover-open) body {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  overflow: hidden;
-}
-
-html.book-cover:not(.cover-open) #main-content {
-  visibility: hidden;
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -.16em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .skip-link {
-  position: fixed;
-  z-index: 6;
-  top: .75rem;
-  left: .75rem;
-  transform: translateY(calc(-100% - 1rem));
-  padding: .5rem 1rem;
+  position: absolute;
+  z-index: 12;
+  left: 12px;
+  top: 6px;
+  transform: translateY(-160%);
+  padding: 8px 14px;
   background: #000;
   color: #fff;
   border: 1px solid currentColor;
@@ -267,7 +265,7 @@ strong {
   .page-contents::before, .page-contents a > span { transition: none; }
 }
 
-#hybrid-map, .research-section, footer {
+#hybrid-map, .research-section {
   container-type: inline-size;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -399,16 +397,16 @@ strong {
   text-align: center;
 }
 
-.research-section a, footer a, .copy-bibtex {
+.research-section a, .copy-bibtex {
   text-decoration: underline;
   text-underline-offset: .18em;
 }
 
-:is(.research-section a, footer a, .copy-bibtex):is(:hover, :focus-visible) {
+:is(.research-section a, .copy-bibtex):is(:hover, :focus-visible) {
   color: var(--link-active);
 }
 
-:is(.research-section a, footer a, .copy-bibtex):focus-visible {
+:is(.research-section a, .copy-bibtex):focus-visible, .paper-footer a:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
@@ -450,23 +448,31 @@ strong {
   font: inherit;
 }
 
-footer {
-  padding-block: 4vw 2vw;
+.paper-footer {
+  display: flex;
+  justify-content: center;
+  margin: 44px auto 0;
+  padding: 10px 0 28px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.paper-footer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-decoration: none;
   color: var(--muted);
-  text-align: center;
 }
 
-footer > * {
-  font-size: 1.25cqw;
+.paper-footer a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  color: var(--muted);
 }
 
-footer > a {
-  display: inline-block;
-  margin-top: .6cqw;
-}
-
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  body {
+html.cover-desktop {
+  & body {
     --body-font: 'DM Sans', system-ui, sans-serif;
     --heading-font: var(--body-font);
     font: 400 18px/1.55 var(--body-font);
@@ -506,10 +512,5 @@ footer > a {
 
   .bibtex pre {
     font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace;
-  }
-
-  footer > * {
-    font-size: 16px;
-    line-height: 1.55;
   }
 }
