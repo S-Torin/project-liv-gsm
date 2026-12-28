@@ -1,8 +1,12 @@
+.publication-cover,
+#code-note {
+  --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 .publication-cover {
   position: relative;
   container-type: inline-size;
-  background: #0b131c;
-  --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #000;
   color: #fff;
   line-height: normal;
   text-rendering: auto;
@@ -147,7 +151,7 @@
   padding: .62em .82em;
   font: inherit;
   color: #fff;
-  background: rgb(10 20 30 / 86%);
+  background: rgb(0 0 0 / 86%);
   border: 1px solid rgb(255 255 255 / 56%);
   border-radius: 2em;
   cursor: pointer;
@@ -170,9 +174,9 @@
 
 .cover-action:hover,
 .cover-action:focus-visible,
-.publication-cover:has(#code-note:popover-open) [popovertarget] {
+body:has(#code-note:is(:popover-open, .is-open)) :is(.cover-action, .masthead-action)[popovertarget] {
   color: #fff;
-  background: #19364b;
+  background: #000;
   border-color: #fff;
 }
 
@@ -183,7 +187,7 @@
 }
 
 .cover-action[popovertarget] {
-  anchor-name: --code-button;
+  anchor-name: --code-cover;
 }
 
 /* Keep the note hidden until opened by the native control or its fallback. */
@@ -199,7 +203,7 @@
   border: 1px solid rgb(255 255 255 / 30%);
   border-radius: .75rem;
   color: #fff;
-  background: #101f2c;
+  background: #000;
   font: 400 1rem/1.5 var(--sans);
   text-align: center;
 }
@@ -224,10 +228,91 @@
 
 @supports (position-area: bottom) {
   #code-note {
-    position-anchor: --code-button;
+    position-anchor: --code-cover;
     position-area: bottom;
     position-try-fallbacks: flip-block;
     inset: auto;
     margin: .75rem auto;
+  }
+
+  html.book-cover.cover-open #code-note {
+    position-anchor: --code-masthead;
+  }
+}
+
+.cover-scroll {
+  display: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html.book-cover .publication-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    width: auto;
+    height: auto;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #000;
+  }
+
+  html.book-cover #stage {
+    width: min(100%, calc(100vh * 16 / 9));
+    width: min(100%, calc(100dvh * 16 / 9));
+    max-width: 100%;
+    margin: 0;
+  }
+
+  html.book-cover:not(.cover-open) .cover-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 2.2cqw;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: .45em;
+    padding: .6em 1em;
+    border: 1px solid rgb(255 255 255 / 48%);
+    border-radius: 2em;
+    color: #fff;
+    background: rgb(0 0 0 / 78%);
+    font: 500 1cqw/1.2 var(--sans);
+    cursor: pointer;
+  }
+
+  .cover-scroll svg {
+    width: 1.2em;
+    height: 1.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  html.book-cover:not(.cover-open) .cover-scroll:hover {
+    background: #000;
+    border-color: #fff;
+  }
+
+  .cover-scroll:focus-visible {
+    outline: 3px solid #ffcf69;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.book-cover .publication-cover {
+      transition: opacity .42s ease;
+    }
+  }
+
+  html.book-cover.cover-leaving .publication-cover {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html.book-cover.cover-open .publication-cover {
+    display: none;
   }
 }

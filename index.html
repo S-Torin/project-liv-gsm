@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b131c">
+  <meta name="theme-color" content="#000000">
   <meta name="description"
     content="LIV-GSM: photorealistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map">
   <meta name="viewport" content="width=1440, minimum-scale=0.1">
@@ -29,6 +29,7 @@
 </head>
 
 <body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="page-contents" aria-label="Table of contents">
     <ol>
       <li><a href="#hybrid-map"><span><small>I</small> Unified Hybrid Map</span></a></li>
@@ -64,21 +65,62 @@
         </p>
         <p id="journal">IEEE Internet of Things Journal</p>
       </header>
+      <nav class="cover-actions" aria-label="Publication resources">
+        <a class="cover-action" href="https://ieeexplore.ieee.org/document/11867129/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5Z"/>
+            <path d="M14 3v5h5M8.5 12h7m-7 4h5"/>
+          </svg>
+          Paper
+        </a>
+        <button class="cover-action" type="button" popovertarget="code-note">
+          <i class="fab fa-github" aria-hidden="true"></i>
+          Code
+        </button>
+        <a class="cover-action" href="#hybrid-map">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path fill="currentColor" stroke="none" d="M10 7.8v8.4l6.4-4.2Z"/>
+          </svg>
+          Video
+        </a>
+      </nav>
+      <button class="cover-scroll" type="button" aria-label="Scroll down">
+        <span>Scroll down</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
+  </section>
 
-    <nav class="cover-actions" aria-label="Publication resources">
-      <a class="cover-action" href="https://ieeexplore.ieee.org/document/11867129/" target="_blank" rel="noopener">
+  <div id="code-note" popover="auto" role="note" aria-label="Code availability">
+    <p>The LIV-GSM code is not yet publicly available.</p>
+    <a href="https://github.com/S-Torin" target="_blank" rel="noopener">S-Torin on GitHub</a>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+  <header class="paper-masthead">
+    <img class="masthead-logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
+    <h1>photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
+    <p class="masthead-authors">
+      <span><a href="https://github.com/S-Torin/" target="_blank" rel="noopener">Tong Shi</a></span>
+      <span>Bo Zhou</span>
+      <span>Xudong Ma</span>
+      <span>Kun Qian</span>
+    </p>
+    <p class="masthead-journal">IEEE Internet of Things Journal</p>
+    <nav class="masthead-actions" aria-label="Publication resources">
+      <a class="masthead-action" href="https://ieeexplore.ieee.org/document/11867129/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5Z"/>
           <path d="M14 3v5h5M8.5 12h7m-7 4h5"/>
         </svg>
         Paper
       </a>
-      <button class="cover-action" type="button" popovertarget="code-note">
+      <button class="masthead-action" type="button" popovertarget="code-note">
         <i class="fab fa-github" aria-hidden="true"></i>
         Code
       </button>
-      <a class="cover-action" href="#hybrid-map">
+      <a class="masthead-action" href="#hybrid-map">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9.5"/>
           <path fill="currentColor" stroke="none" d="M10 7.8v8.4l6.4-4.2Z"/>
@@ -86,34 +128,7 @@
         Video
       </a>
     </nav>
-    <div id="code-note" popover="auto" role="note" aria-label="Code availability">
-      <p>The LIV-GSM code is not yet publicly available.</p>
-      <a href="https://github.com/S-Torin" target="_blank" rel="noopener">S-Torin on GitHub</a>
-    </div>
-    <script>
-      if (!('showPopover' in HTMLElement.prototype)) {
-        const trigger = document.querySelector('[popovertarget="code-note"]');
-        const note = document.getElementById('code-note');
-        const setOpen = open => {
-          trigger.setAttribute('aria-expanded', String(open));
-          note.classList.toggle('is-open', open);
-        };
-        trigger.setAttribute('aria-controls', note.id);
-        setOpen(false);
-        trigger.addEventListener('click', () => setOpen(!note.classList.contains('is-open')));
-        document.addEventListener('click', event => {
-          if (!trigger.contains(event.target) && !note.contains(event.target)) setOpen(false);
-        });
-        document.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && note.classList.contains('is-open')) {
-            setOpen(false);
-            trigger.focus();
-          }
-        });
-      }
-    </script>
-  </section>
-
+  </header>
   <section id="hybrid-map" aria-labelledby="hybrid-map-title">
     <figure>
       <figcaption>
@@ -220,6 +235,36 @@
       Adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies template</a> by <a href="https://keunhong.com/">Keunhong Park</a>.</p>
     <a href="#top">Back to top</a>
   </footer>
+  </main>
+
+  <script>
+    if (!('showPopover' in HTMLElement.prototype)) {
+      const triggers = document.querySelectorAll('[popovertarget="code-note"]');
+      const note = document.getElementById('code-note');
+      let activeTrigger;
+      const setOpen = open => {
+        triggers.forEach(trigger => trigger.setAttribute('aria-expanded', String(open)));
+        note.classList.toggle('is-open', open);
+      };
+      triggers.forEach(trigger => {
+        trigger.setAttribute('aria-controls', note.id);
+        trigger.addEventListener('click', () => {
+          activeTrigger = trigger;
+          setOpen(!note.classList.contains('is-open'));
+        });
+      });
+      setOpen(false);
+      document.addEventListener('click', event => {
+        if (!note.contains(event.target) && !event.target.closest('[popovertarget="code-note"]')) setOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && note.classList.contains('is-open')) {
+          setOpen(false);
+          activeTrigger.focus();
+        }
+      });
+    }
+  </script>
 </body>
 
 </html>

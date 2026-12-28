@@ -31,6 +31,163 @@ html {
   text-size-adjust: 100%;
 }
 
+.paper-masthead {
+  display: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  #main-content:not([data-touch]) {
+    max-width: 1016px;
+    margin-inline: auto;
+  }
+
+  html.book-cover:not(.cover-open) .page-contents a {
+    pointer-events: auto;
+  }
+
+  html.book-cover.cover-open .paper-masthead {
+    display: block;
+    padding: 56px 0 40px;
+    text-align: center;
+    background: #000;
+  }
+
+  .paper-masthead .masthead-logo {
+    display: block;
+    width: auto;
+    height: 50px;
+    max-width: 60%;
+    margin: 0 auto 18px;
+  }
+
+  .paper-masthead h1 {
+    max-width: 960px;
+    margin: 0 auto;
+    color: var(--ink);
+    font: 600 29px/1.34 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  .paper-masthead h1 strong {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .paper-masthead .masthead-authors {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 30px;
+    margin-top: 16px;
+    color: var(--text);
+    font: 400 18px/1.4 var(--body-font);
+  }
+
+  .paper-masthead .masthead-authors a {
+    color: inherit;
+  }
+
+  .paper-masthead .masthead-authors a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  .paper-masthead .masthead-journal {
+    margin-top: 4px;
+    color: var(--text);
+    font: italic 400 18px/1.4 var(--heading-font);
+  }
+
+  .paper-masthead .masthead-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    font: 600 17px/1.2 'DM Sans', system-ui, sans-serif;
+  }
+
+  .paper-masthead .masthead-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 100px;
+    background: #e8ebee;
+    color: #22262b;
+    font: inherit;
+  }
+
+  .paper-masthead .masthead-action svg {
+    width: 1.12em;
+    height: 1.12em;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+
+  .paper-masthead .masthead-action svg.fa-github {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .paper-masthead .masthead-action .fab {
+    font-size: 1.12em;
+    line-height: 1;
+  }
+
+  .paper-masthead .masthead-action:is(:hover, :focus-visible) {
+    background: var(--link);
+    color: var(--paper);
+  }
+
+  .paper-masthead .masthead-action:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  .paper-masthead .masthead-action[popovertarget] {
+    anchor-name: --code-masthead;
+  }
+}
+
+html.book-cover:not(.cover-open) body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+html.book-cover:not(.cover-open) #main-content {
+  visibility: hidden;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 6;
+  top: .75rem;
+  left: .75rem;
+  transform: translateY(calc(-100% - 1rem));
+  padding: .5rem 1rem;
+  background: #000;
+  color: #fff;
+  border: 1px solid currentColor;
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
 body, h1, h2, h3, p, figure, pre, button {
   margin: 0;
 }
@@ -63,7 +220,7 @@ strong {
 
 /* The index keeps the GCGS palette and viewport-sized rows independently of the paper. */
 .page-contents {
-  --paper: #181a1e;
+  --paper: #000;
   --muted: #b8bec6;
   --link: #99d7ca;
   --semibold: 600;
@@ -118,7 +275,7 @@ strong {
 }
 
 #hybrid-map {
-  background-image: linear-gradient(#0b131c, var(--paper) 36%);
+  background-image: none;
 }
 
 #hybrid-map figcaption {
@@ -145,7 +302,6 @@ strong {
 }
 
 #hybrid-map-caption, .research-section p {
-  /* The source subtitles are 45px on a 1920px frame. */
   font: 400 calc(100cqw * 45 / 1920)/1.4 var(--body-font);
   color: var(--text);
   text-align: justify;
@@ -307,4 +463,53 @@ footer > * {
 footer > a {
   display: inline-block;
   margin-top: .6cqw;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  body {
+    --body-font: 'DM Sans', system-ui, sans-serif;
+    --heading-font: var(--body-font);
+    font: 400 18px/1.55 var(--body-font);
+  }
+
+  #hybrid-map-title, .research-section h2, .research-section h3 {
+    font: 600 24px/1.2 var(--heading-font);
+    letter-spacing: -.03em;
+  }
+
+  .research-section h3 {
+    line-height: 1.3;
+    letter-spacing: -.016em;
+  }
+
+  #hybrid-map-caption, .research-section p {
+    font: 400 18px/1.55 var(--body-font);
+  }
+
+  .experiment figcaption {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  #citation > p, #citation > .bibtex {
+    padding-inline: 0;
+  }
+
+  #citation > p {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .copy-bibtex {
+    font-size: 16px;
+  }
+
+  .bibtex pre {
+    font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  footer > * {
+    font-size: 16px;
+    line-height: 1.55;
+  }
 }

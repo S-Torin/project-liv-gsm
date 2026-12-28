@@ -101,3 +101,131 @@ function setupBibtexCopy(button, code) {
 
 setupMapPlayer(document.querySelector('#hybrid-map .map-media'));
 setupBibtexCopy(document.querySelector('.copy-bibtex'), document.getElementById('bibtex'));
+
+function setupBookCover() {
+  const root = document.documentElement;
+  const main = document.getElementById('main-content');
+  const cover = document.querySelector('.publication-cover');
+  const opener = cover?.querySelector('.cover-scroll');
+  if (!main || !opener) return;
+
+  // A touchscreen laptop can report a fine primary pointer as well.
+  if (navigator.maxTouchPoints > 0) {
+    main.dataset.touch = '';
+    return;
+  }
+
+  const desktop = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const codeNote = document.getElementById('code-note');
+  let listeners;
+  let timer;
+  let destination;
+
+  function setInactive(element, inactive) {
+    element.inert = inactive;
+    if (inactive) element.setAttribute('aria-hidden', 'true');
+    else element.removeAttribute('aria-hidden');
+  }
+
+  function stopListening() {
+    clearTimeout(timer);
+    listeners?.abort();
+  }
+
+  function closeCodeNote() {
+    if (codeNote.hidePopover && codeNote.matches(':popover-open')) {
+      codeNote.hidePopover();
+    } else if (codeNote.classList.contains('is-open')) {
+      codeNote.classList.remove('is-open');
+      document.querySelectorAll('[popovertarget="code-note"]').forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
+      });
+    }
+  }
+
+  function finishOpening() {
+    stopListening();
+    cover.hidden = true;
+    setInactive(cover, true);
+    root.classList.add('cover-open');
+    root.classList.remove('cover-leaving');
+    setInactive(main, false);
+
+    // Native fragment navigation preserves history and the contents index's hashchange.
+    if (destination && location.hash !== `#${destination.id}`) location.hash = destination.id;
+    if (destination) destination.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!destination || destination === main) main.focus({ preventScroll: true });
+  }
+
+  function open(target) {
+    if (root.classList.contains('cover-open') || root.classList.contains('cover-leaving')) return;
+    closeCodeNote();
+    destination = target;
+    if (reduced.matches) {
+      finishOpening();
+      return;
+    }
+    root.classList.add('cover-leaving');
+    cover.addEventListener('transitionend', event => {
+      if (event.target === cover && event.propertyName === 'opacity') finishOpening();
+    }, { signal: listeners.signal });
+    timer = setTimeout(finishOpening, 500);
+  }
+
+  function handleAnchor(event) {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!main.contains(target) && target !== document.body) return;
+    event.preventDefault();
+    open(target);
+  }
+
+  function handleWheel(event) {
+    if (event.ctrlKey || event.deltaY <= 0) return;
+    event.preventDefault();
+    open();
+  }
+
+  function followHash() {
+    if (!location.hash || location.hash === '#top') return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (main.contains(target)) {
+      closeCodeNote();
+      destination = target;
+      finishOpening();
+    }
+  }
+
+  function updateMode() {
+    stopListening();
+    closeCodeNote();
+    root.classList.remove('book-cover', 'cover-leaving', 'cover-open');
+    cover.hidden = false;
+    setInactive(cover, false);
+    setInactive(main, false);
+    if (!desktop.matches) return;
+
+    root.classList.add('book-cover');
+    setInactive(main, true);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    listeners = new AbortController();
+    const { signal } = listeners;
+    opener.addEventListener('click', () => open(), { signal });
+    document.addEventListener('click', handleAnchor, { signal });
+    window.addEventListener('wheel', handleWheel, { passive: false, signal });
+    window.addEventListener('hashchange', followHash, { signal });
+    reduced.addEventListener('change', () => {
+      if (reduced.matches && root.classList.contains('cover-leaving')) finishOpening();
+    }, { signal });
+    followHash();
+  }
+
+  desktop.addEventListener('change', updateMode);
+  updateMode();
+}
+
+setupBookCover();
