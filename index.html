@@ -185,18 +185,16 @@
       <figure>
         <figcaption>
           <h3 id="frame-selection-title">Covisibility-Aware Training Frame Selection</h3>
-          <p id="frame-selection-caption">Training frame selection determines which regions receive image supervision during online Gaussian mapping.
-            Under a limited budget, it must balance optimizing new regions with preserving the map.</p>
+          <p id="frame-selection-caption">During online Gaussian mapping, training frame selection determines how image supervision is distributed between newly observed and previously mapped regions.</p>
           <dl class="selection-methods" id="selection-methods">
             <dt class="incremental">Incremental</dt>
-            <dd>Training only on the latest frame at each step excludes earlier keyframes from ongoing supervision.
-              This causes catastrophic forgetting and degrades reconstruction quality in historical regions.</dd>
+            <dd>Restricting optimization to the latest frame excludes earlier keyframes from training, which can cause catastrophic forgetting and degrade reconstruction quality in previously mapped regions.</dd>
             <dt class="random">Random</dt>
-            <dd>Alternatively, uniform random sampling of historical keyframes progressively reduces the sampling probability of each new keyframe as more keyframes accumulate.
-              As a result, newly observed regions receive fewer optimization updates and converge more slowly.</dd>
+            <dd>As the keyframe set grows, uniform random sampling reduces the probability of selecting any given new keyframe.
+              With a fixed optimization budget, this slows convergence in newly observed regions.</dd>
             <dt class="covisibility-aware">Covisibility-Aware</dt>
-            <dd>In LIV-GSM, we propose a strategy that probabilistically prioritizes historical keyframes sharing more visible voxels with the current view.
-              This selection focuses optimization on the current region while preserving historical map quality.</dd>
+            <dd>LIV-GSM assigns higher sampling probabilities to historical keyframes that share more visible voxels with the current view.
+              This strategy focuses optimization on the current region while maintaining reconstruction quality in previously mapped regions.</dd>
           </dl>
         </figcaption>
         <div class="map-media">
