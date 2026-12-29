@@ -410,13 +410,17 @@ strong {
   flex-direction: column;
   justify-content: space-between;
   gap: .5em;
-  font: 400 calc(100cqw * 18 / 1016)/1.5 var(--body-font);
+  font: 400 calc(100cqw * 18 / 1016)/1.4 var(--body-font);
   padding-block: .04em .23em;
 }
 
 #frame-selection-caption p {
   font: inherit;
   text-box: trim-both cap alphabetic;
+}
+
+#frame-selection-caption p + p {
+  margin-top: .7em;
 }
 
 #frame-selection-caption math {

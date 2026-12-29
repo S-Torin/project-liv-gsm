@@ -202,8 +202,10 @@
             <img src="./static/images/research/covisibility.webp" width="1286" height="825" loading="lazy" decoding="async"
               alt="Covisibility-aware training frame selection diagram showing the current camera view, shared map voxels, and covisible historical keyframes.">
             <div id="frame-selection-caption">
-              <p>Training must ensure convergence in new regions while preserving prior reconstruction.
-                We therefore propose a <strong>covisibility-aware sampling strategy</strong>.</p>
+              <p>Incremental mapping poses the challenge of efficiently optimizing newly observed regions while preventing catastrophic forgetting.
+                To address this, we propose a <strong>covisibility-aware training frame selection strategy</strong>.</p>
+              <p>With a voxel-based covisibility graph, we define a score <var>s<sub>i</sub></var> using the fraction <var>V<sub>i</sub></var>/<var>V<sub>c</sub></var>
+                of the current frame’s visible voxels also seen by keyframe <var>i</var>.</p>
               <math display="block" aria-label="Score s sub i equals the ratio V sub i over V sub c divided by the product of t sub i and PSNR sub i, and sampling probability p sub i equals s sub i divided by the sum of s sub j over all candidate keyframes j.">
                 <msub><mi>s</mi><mi>i</mi></msub><mo>=</mo>
                 <mfrac>
@@ -217,18 +219,17 @@
                   <mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>s</mi><mi>j</mi></msub></mrow>
                 </mfrac>
               </math>
-              <p>Here <var>V<sub>i</sub></var> is the number of voxels visible in both the current frame and keyframe <var>i</var>,
-                and <var>V<sub>c</sub></var> is the total visible voxel count in the current frame.</p>
-              <p>Keyframe <var>i</var> has training count <var>t<sub>i</sub></var>, rendering quality PSNR<sub><var>i</var></sub>, and score <var>s<sub>i</sub></var>.
-                We sample 10 training frames per mapping iteration with probabilities <var>p<sub>i</sub></var>.</p>
+              <p>We sample keyframes in proportion to their scores, favoring historical views of the current region
+                with fewer training updates (<var>t<sub>i</sub></var>) or lower rendering PSNR.</p>
             </div>
           </div>
           <div class="selection-methods" id="selection-methods">
-            <p><strong class="incremental">Incremental.</strong> Training only on the latest frame maintains current-view reconstruction quality.
-              It can cause catastrophic forgetting and reduce reconstruction fidelity in previously mapped regions.</p>
-            <p><strong class="random">Random.</strong> Uniform random sampling of historical keyframes mitigates catastrophic forgetting by revisiting earlier views.
-              As keyframes accumulate, each new one is less likely to be sampled, slowing convergence in newly observed regions.</p>
-            <p><strong class="covisibility-aware">Covisibility-Aware.</strong> Through covisibility-aware sampling, our method balances rapid convergence in newly observed regions with reconstruction fidelity in previously mapped regions.</p>
+            <p><strong class="incremental">Incremental.</strong> Training only on the latest frame yields high rendering fidelity during online mapping,
+              but catastrophic forgetting can degrade quality at earlier viewpoints in the final reconstruction.</p>
+            <p><strong class="random">Random.</strong> Uniform sampling of historical keyframes mitigates catastrophic forgetting by revisiting earlier views.
+              As keyframes accumulate, new frames are sampled less often, slowing convergence in new regions.</p>
+            <p><strong class="covisibility-aware">Covisibility-Aware.</strong> By revisiting historical keyframes that observe the current region,
+              our method balances rapid convergence in newly observed areas with reconstruction fidelity in previously mapped regions.</p>
           </div>
         </figcaption>
         <div class="map-media">
