@@ -141,9 +141,9 @@
       </figcaption>
       <div class="map-media">
         <video width="1920" height="1080" controls muted playsinline preload="none"
-          poster="./static/images/hybrid-map-v2.webp" src="./static/videos/Unified-Hybrid-Map-web-v2.mp4"
+          poster="./static/images/hybrid-map-v3.webp" src="./static/videos/Unified-Hybrid-Map-web-v3.mp4"
           aria-label="Unified Hybrid Map" aria-describedby="hybrid-map-caption">
-          <a href="./static/videos/Unified-Hybrid-Map-web-v2.mp4">Watch Unified Hybrid Map (MP4)</a>
+          <a href="./static/videos/Unified-Hybrid-Map-web-v3.mp4">Watch Unified Hybrid Map (MP4)</a>
         </video>
       </div>
     </figure>
@@ -182,21 +182,31 @@
     </article>
 
     <article id="frame-selection" aria-labelledby="frame-selection-title">
-      <h3 id="frame-selection-title">Covisibility-Aware Training Frame Selection</h3>
-      <p>LIV-GSM prioritizes training frames that share visible map regions with the current view.
-        At frame 1163 of the HKU1 sequence, this strategy fills in the newly visible path and lawn faster than random sampling during online mapping.</p>
-      <div class="experiment">
-        <figure>
-          <img src="./static/images/research/random.webp" width="640" height="512" loading="lazy" decoding="async"
-            alt="The foreground path is blurred and a wide gap remains at the lower right of the lawn.">
-          <figcaption>Random frame selection</figcaption>
-        </figure>
-        <figure>
-          <img src="./static/images/research/covisible.webp" width="640" height="512" loading="lazy" decoding="async"
-            alt="More paving stones and grass are visible in the same foreground, with a smaller gap at the edge.">
-          <figcaption>Covisibility-aware frame selection</figcaption>
-        </figure>
-      </div>
+      <figure>
+        <figcaption>
+          <h3 id="frame-selection-title">Covisibility-Aware Training Frame Selection</h3>
+          <p id="frame-selection-caption">Training frame selection determines which regions receive image supervision during online Gaussian mapping.
+            Under a limited budget, it must balance optimizing new regions with preserving the map.</p>
+          <dl class="selection-methods" id="selection-methods">
+            <dt class="incremental">Incremental</dt>
+            <dd>Training only on the latest frame at each step excludes earlier keyframes from ongoing supervision.
+              This causes catastrophic forgetting and degrades reconstruction quality in historical regions.</dd>
+            <dt class="random">Random</dt>
+            <dd>Alternatively, uniform random sampling of historical keyframes progressively reduces the sampling probability of each new keyframe as more keyframes accumulate.
+              As a result, newly observed regions receive fewer optimization updates and converge more slowly.</dd>
+            <dt class="covisibility-aware">Covisibility-Aware</dt>
+            <dd>In LIV-GSM, we propose a strategy that probabilistically prioritizes historical keyframes sharing more visible voxels with the current view.
+              This selection focuses optimization on the current region while preserving historical map quality.</dd>
+          </dl>
+        </figcaption>
+        <div class="map-media">
+          <video width="1920" height="1080" controls muted playsinline preload="none"
+            poster="./static/images/training-frame-selection-v11.webp" src="./static/videos/Training-Frame-Selection-web-v11.mp4"
+            aria-labelledby="frame-selection-title" aria-describedby="frame-selection-caption selection-methods">
+            <a href="./static/videos/Training-Frame-Selection-web-v11.mp4">Watch Covisibility-Aware Training Frame Selection (MP4)</a>
+          </video>
+        </div>
+      </figure>
     </article>
 
     <article id="geometric-consistency" aria-labelledby="geometric-consistency-title">

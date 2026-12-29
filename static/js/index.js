@@ -102,7 +102,7 @@ function setupBibtexCopy(button, code) {
   });
 }
 
-setupMapPlayer(document.querySelector('#hybrid-map .map-media'));
+document.querySelectorAll('.map-media').forEach(setupMapPlayer);
 setupBibtexCopy(document.querySelector('.copy-bibtex'), document.getElementById('bibtex'));
 
 function setupBookCover() {

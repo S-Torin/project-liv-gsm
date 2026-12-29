@@ -299,9 +299,12 @@ strong {
   text-align: center;
 }
 
-#hybrid-map-caption, .research-section p {
+#hybrid-map-caption, .research-section p, .selection-methods {
   font: 400 calc(100cqw * 45 / 1920)/1.4 var(--body-font);
   color: var(--text);
+}
+
+#hybrid-map-caption, .research-section p {
   text-align: justify;
   text-align-last: left;
   text-wrap: pretty;
@@ -370,6 +373,32 @@ strong {
 
 .research-section h3 {
   font-size: 2.35cqw;
+}
+
+/* Keep the fixed contents dots clear of the text without narrowing the player. */
+#frame-selection figcaption {
+  padding-inline: max(0px, 32px - (100vw - 100cqw) / 2);
+}
+
+.selection-methods {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .7em 1.45em;
+  margin: 1em 0 1.85cqw;
+}
+
+.selection-methods dt {
+  font-weight: 600;
+}
+
+/* Match the three traces and their corresponding view columns. */
+.selection-methods .incremental { color: #60b4ff; }
+.selection-methods .random { color: #60d99b; }
+.selection-methods .covisibility-aware { color: #ff81b4; }
+
+.selection-methods dd {
+  margin: 0;
+  text-wrap: pretty;
 }
 
 .system-diagram, .experiment, .bibtex {
@@ -488,7 +517,7 @@ html.cover-desktop {
     letter-spacing: -.016em;
   }
 
-  #hybrid-map-caption, .research-section p {
+  #hybrid-map-caption, .research-section p, .selection-methods {
     font: 400 18px/1.55 var(--body-font);
   }
 
