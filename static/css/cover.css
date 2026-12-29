@@ -8,13 +8,7 @@
   display: none;
 }
 
-.publication-cover,
-#code-note {
-  --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
 .publication-cover {
-  --serif: "Iowan Old Style", Charter, Georgia, serif;
   --u: min(1vw, 1.7777778vh);
   position: relative;
   display: flex;
@@ -81,7 +75,7 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font: 500 clamp(17px, 1.35vw, 21px)/1.2 'DM Sans', system-ui, sans-serif;
+  font: 500 clamp(17px, 1.35vw, 21px)/1.2 var(--body-font);
   letter-spacing: .01em;
   transition: background .18s ease, border-color .18s ease;
 }
@@ -209,15 +203,10 @@
 .cover-title {
   margin: 0 0 calc(2.6 * var(--u));
   color: #fff;
-  font: 400 calc(2.448 * var(--u))/1.19 var(--serif);
+  font: 700 calc(2.448 * var(--u))/1.19 var(--body-font);
   letter-spacing: -.025em;
   white-space: nowrap;
   text-shadow: 0 calc(.14 * var(--u)) calc(.49 * var(--u)) rgb(5 10 16 / 24%);
-}
-
-.cover-title strong {
-  color: inherit;
-  font-weight: 700;
 }
 
 .cover-actions {
@@ -293,7 +282,7 @@
   border-radius: .75rem;
   color: #fff;
   background: #000;
-  font: 400 1rem/1.5 var(--sans);
+  font: 400 1rem/1.5 var(--body-font);
   text-align: center;
 }
 
@@ -340,7 +329,7 @@
   background: transparent;
   color: #fff;
   cursor: pointer;
-  font: 500 13px/1.2 'DM Sans', system-ui, sans-serif;
+  font: 500 13px/1.2 var(--body-font);
   letter-spacing: .12em;
   text-shadow: 0 1px 4px #000, 0 0 10px #000;
   transition: translate .2s ease;

@@ -1,17 +1,10 @@
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('../fonts/dm-sans-latin.woff2') format('woff2');
-}
-
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 :root {
   color-scheme: only dark;
+  --body-font: Arial, sans-serif;
   --paper: #000;
   --ink: #efeeeb;
   --text: #d2d6da;
@@ -64,14 +57,9 @@ html.cover-desktop {
     max-width: 960px;
     margin: 0 auto;
     color: var(--ink);
-    font: 600 29px/1.34 'DM Sans', system-ui, sans-serif;
+    font: 700 29px/1.34 var(--body-font);
     letter-spacing: -.025em;
     text-wrap: balance;
-  }
-
-  .paper-masthead h1 strong {
-    color: inherit;
-    font-weight: 600;
   }
 
   .paper-masthead .masthead-authors {
@@ -95,7 +83,7 @@ html.cover-desktop {
   .paper-masthead .masthead-journal {
     margin-top: 4px;
     color: var(--text);
-    font: italic 400 18px/1.4 var(--heading-font);
+    font: italic 400 18px/1.4 var(--body-font);
   }
 
   .paper-masthead .masthead-actions {
@@ -105,7 +93,7 @@ html.cover-desktop {
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 22px;
-    font: 600 17px/1.2 'DM Sans', system-ui, sans-serif;
+    font: 600 17px/1.2 var(--body-font);
   }
 
   .paper-masthead .masthead-action {
@@ -195,8 +183,6 @@ body, h1, h2, h3, p, figure, pre, button {
 }
 
 body {
-  --body-font: "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
-  --heading-font: "Iowan Old Style", Charter, Georgia, serif;
   font: 400 1rem/1.5 var(--body-font);
   color: var(--ink);
 }
@@ -227,7 +213,6 @@ strong {
   --link: #99d7ca;
   --semibold: 600;
   --contents-row: clamp(25px, calc(var(--contents-height, 100dvh) / 18), 38px);
-  font-family: 'DM Sans', system-ui, sans-serif;
   position: fixed; z-index: 5; left: 0; top: 50%; transform: translateY(-50%);
   width: max-content; max-width: var(--contents-width, 100vw); padding-right: 30px;
   color: var(--muted); font-size: 14px; line-height: 1.35; pointer-events: none;
@@ -299,7 +284,7 @@ strong {
 
 #hybrid-map-title, .research-section h2, .research-section h3 {
   margin: 0 0 1cqw;
-  font: 400 2.65cqw/1.2 var(--heading-font);
+  font: 400 2.65cqw/1.2 var(--body-font);
   letter-spacing: -.015em;
   text-align: center;
 }
@@ -409,7 +394,7 @@ strong {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: .5em;
+  gap: .45em;
   font: 400 calc(100cqw * 18 / 1016)/1.4 var(--body-font);
   padding-block: .04em .23em;
 }
@@ -515,7 +500,7 @@ strong {
 }
 
 .bibtex pre {
-  font: 1.25cqw/1.55 ui-monospace, Menlo, Consolas, monospace;
+  font: 1.25cqw/1.55 var(--body-font);
   text-align: left;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -550,13 +535,12 @@ strong {
 
 html.cover-desktop {
   & body {
-    --body-font: 'DM Sans', system-ui, sans-serif;
-    --heading-font: var(--body-font);
-    font: 400 18px/1.55 var(--body-font);
+    font-size: 18px;
+    line-height: 1.55;
   }
 
   #hybrid-map-title, .research-section h2, .research-section h3 {
-    font: 600 24px/1.2 var(--heading-font);
+    font: 600 24px/1.2 var(--body-font);
     letter-spacing: -.03em;
   }
 
@@ -592,6 +576,6 @@ html.cover-desktop {
   }
 
   .bibtex pre {
-    font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace;
+    font-size: 14px;
   }
 }
