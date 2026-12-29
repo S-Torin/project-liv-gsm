@@ -42,15 +42,14 @@
   <nav class="page-contents" aria-label="Table of contents">
     <ol>
       <li><a href="#hybrid-map"><span><small>I</small> Unified Hybrid Map</span></a></li>
-      <li><a href="#overview"><span><small>II</small> Overview</span></a></li>
-      <li><a href="#methodology"><span><small>III</small> Methodology</span></a>
+      <li><a href="#methodology"><span><small>II</small> Methodology</span></a>
         <ol>
-          <li><a href="#initialization"><span><small>III.A</small> Gaussian Initialization</span></a></li>
-          <li><a href="#frame-selection"><span><small>III.B</small> Training Frame Selection</span></a></li>
-          <li><a href="#geometric-consistency"><span><small>III.C</small> Geometric Consistency</span></a></li>
+          <li><a href="#initialization"><span><small>II.A</small> Gaussian Initialization</span></a></li>
+          <li><a href="#frame-selection"><span><small>II.B</small> Training Frame Selection</span></a></li>
+          <li><a href="#geometric-consistency"><span><small>II.C</small> Geometric Consistency</span></a></li>
         </ol>
       </li>
-      <li><a href="#citation"><span><small>IV</small> Citation</span></a></li>
+      <li><a href="#citation"><span><small>III</small> Citation</span></a></li>
     </ol>
   </nav>
   <div class="cover-curtain">
@@ -77,7 +76,10 @@
           </div>
         </nav>
         <div id="identity" class="cover-overlay">
-          <img id="logo" class="cover-logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
+          <picture>
+            <source media="screen and (prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="./static/images/cover/liv-gsm-animated.svg">
+            <img id="logo" class="cover-logo" src="./static/images/cover/liv-gsm-dark.svg" width="704" height="192" alt="LIV-GSM">
+          </picture>
           <h1 id="title" class="cover-title">photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
           <nav class="cover-actions" aria-label="Publication resources">
             <a class="cover-action" href="https://ieeexplore.ieee.org/document/11867129/" target="_blank" rel="noopener">
@@ -103,7 +105,10 @@
   <div class="cover-spacer" aria-hidden="true"></div>
   <main id="main-content" tabindex="-1">
   <header class="paper-masthead">
-    <img class="masthead-logo" src="./static/images/cover/liv-gsm-dark.svg" alt="LIV-GSM">
+    <picture>
+      <source media="screen and (prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="./static/images/cover/liv-gsm-animated.svg">
+      <img class="masthead-logo" src="./static/images/cover/liv-gsm-dark.svg" width="704" height="192" alt="LIV-GSM">
+    </picture>
     <h1>photorealistic LiDAR-Inertial-Visual<br>Gaussian Mapping with a <strong>Unified Hybrid Map</strong></h1>
     <p class="masthead-authors">
       <span><a href="https://github.com/S-Torin/" target="_blank" rel="noopener">Tong Shi</a></span>
@@ -136,35 +141,43 @@
   <section id="hybrid-map" aria-labelledby="hybrid-map-title">
     <figure>
       <figcaption>
-        <h2 id="hybrid-map-title">Unified Hybrid Map</h2>
+        <h2 id="hybrid-map-title"><span class="section-number">I.</span> Unified Hybrid Map</h2>
         <p id="hybrid-map-caption">The video illustrates the online Gaussian mapping process on the CBD1 sequence. It presents a unified hybrid map that spatially aligns <strong>voxels</strong>, <strong>LiDAR points</strong>, <strong>geometric ellipsoids</strong>, and <strong>Gaussian ellipsoids</strong>. During online training, the geometric consistency loss regularizes the normals, positions, and scales of the Gaussian ellipsoids using their corresponding geometric ellipsoids, thereby improving the cross-view rendering consistency of the Gaussian reconstruction.</p>
       </figcaption>
       <div class="map-media">
-        <video width="1920" height="1080" controls muted playsinline preload="none"
-          poster="./static/images/hybrid-map-v3.webp" src="./static/videos/Unified-Hybrid-Map-web-v3.mp4"
-          aria-label="Unified Hybrid Map" aria-describedby="hybrid-map-caption">
-          <a href="./static/videos/Unified-Hybrid-Map-web-v3.mp4">Watch Unified Hybrid Map (MP4)</a>
-        </video>
+        <template>
+          <video width="1920" height="1080" controls muted playsinline preload="none"
+            data-poster="./static/images/hybrid-map-v4.webp"
+            data-full-poster="./static/images/hybrid-map-v3.webp" data-full-src="./static/videos/Unified-Hybrid-Map-web-v3.mp4"
+            aria-label="Unified Hybrid Map" aria-describedby="hybrid-map-caption">
+            <a href="./static/videos/Unified-Hybrid-Map-web-v4.mp4">Watch Unified Hybrid Map (MP4)</a>
+          </video>
+        </template>
+        <noscript>
+          <video width="1920" height="1080" controls muted playsinline preload="none"
+            poster="./static/images/hybrid-map-v3.webp" src="./static/videos/Unified-Hybrid-Map-web-v3.mp4"
+            aria-label="Unified Hybrid Map" aria-describedby="hybrid-map-caption">
+            <a href="./static/videos/Unified-Hybrid-Map-web-v3.mp4">Watch Unified Hybrid Map (MP4)</a>
+          </video>
+        </noscript>
       </div>
     </figure>
   </section>
 
-  <section id="overview" class="research-section" aria-labelledby="overview-title">
-    <h2 id="overview-title">System Overview</h2>
-    <p>Point-Line LIVO estimates the sensor pose from LiDAR scans, inertial measurements, and camera images.
-      LIV-GSM uses these poses to align LiDAR points and corrected images in a unified hybrid map.
-      Local surface geometry guides Gaussian initialization and training, while the images provide appearance information.</p>
-    <img class="system-diagram" src="./static/images/research/overview-dark.webp" width="2880" height="816"
-      loading="lazy" decoding="async"
-      alt="Point-Line LIVO estimates poses and updates the voxel map. Surface samples initialize 3D Gaussians, which are trained using geometric constraints and selected camera views.">
-  </section>
-
   <section id="methodology" class="research-section" aria-labelledby="methodology-title">
-    <h2 id="methodology-title">Methodology</h2>
+    <div id="overview">
+      <h2 id="methodology-title"><span class="section-number">II.</span> Methodology</h2>
+      <p>Point-Line LIVO estimates the sensor pose from LiDAR scans, inertial measurements, and camera images.
+        LIV-GSM uses these poses to align LiDAR points and corrected images in a unified hybrid map.
+        Local surface geometry guides Gaussian initialization and training, while the images provide appearance information.</p>
+      <img class="system-diagram" src="./static/images/research/overview-dark.webp" width="2880" height="816"
+        loading="lazy" decoding="async"
+        alt="Point-Line LIVO estimates poses and updates the voxel map. Surface samples initialize 3D Gaussians, which are trained using geometric constraints and selected camera views.">
+    </div>
     <p>The hybrid map guides where to place Gaussians, which images to train on, and how to keep the learned shapes aligned with measured surfaces.</p>
 
     <article id="initialization" aria-labelledby="initialization-title">
-      <h3 id="initialization-title">Surfel-Guided Gaussian Initialization</h3>
+      <h3 id="initialization-title"><span class="section-number">II.A.</span> Surfel-Guided Gaussian Initialization</h3>
       <p>A single surface can cross several voxels, leaving samples stacked along the surface normal.
         LIV-GSM uses local surface elements (surfels) to sample along the surface and reduce this stacking before initializing Gaussians.</p>
       <div class="experiment">
@@ -184,7 +197,7 @@
     <article id="frame-selection" aria-labelledby="frame-selection-title">
       <figure>
         <figcaption>
-          <h3 id="frame-selection-title">Covisibility-Aware Training Frame Selection</h3>
+          <h3 id="frame-selection-title"><span class="section-number">II.B.</span> Covisibility-Aware Training Frame Selection</h3>
           <p id="frame-selection-caption">During online Gaussian mapping, training frame selection determines how image supervision is distributed between newly observed and previously mapped regions.</p>
           <dl class="selection-methods" id="selection-methods">
             <dt class="incremental">Incremental</dt>
@@ -198,17 +211,27 @@
           </dl>
         </figcaption>
         <div class="map-media">
-          <video width="1920" height="1080" controls muted playsinline preload="none"
-            poster="./static/images/training-frame-selection-v11.webp" src="./static/videos/Training-Frame-Selection-web-v11.mp4"
-            aria-labelledby="frame-selection-title" aria-describedby="frame-selection-caption selection-methods">
-            <a href="./static/videos/Training-Frame-Selection-web-v11.mp4">Watch Covisibility-Aware Training Frame Selection (MP4)</a>
-          </video>
+          <template>
+            <video width="1920" height="1080" controls muted playsinline preload="none"
+              data-poster="./static/images/training-frame-selection-v12.webp"
+              data-full-poster="./static/images/training-frame-selection-v11.webp" data-full-src="./static/videos/Training-Frame-Selection-web-v11.mp4"
+              aria-labelledby="frame-selection-title" aria-describedby="frame-selection-caption selection-methods">
+              <a href="./static/videos/Training-Frame-Selection-web-v12.mp4">Watch Covisibility-Aware Training Frame Selection (MP4)</a>
+            </video>
+          </template>
+          <noscript>
+            <video width="1920" height="1080" controls muted playsinline preload="none"
+              poster="./static/images/training-frame-selection-v11.webp" src="./static/videos/Training-Frame-Selection-web-v11.mp4"
+              aria-labelledby="frame-selection-title" aria-describedby="frame-selection-caption selection-methods">
+              <a href="./static/videos/Training-Frame-Selection-web-v11.mp4">Watch Covisibility-Aware Training Frame Selection (MP4)</a>
+            </video>
+          </noscript>
         </div>
       </figure>
     </article>
 
     <article id="geometric-consistency" aria-labelledby="geometric-consistency-title">
-      <h3 id="geometric-consistency-title">Geometric Consistency Loss</h3>
+      <h3 id="geometric-consistency-title"><span class="section-number">II.C.</span> Geometric Consistency Loss</h3>
       <p>LIV-GSM constrains the normal, position, and scale of each Gaussian using local surface geometry.
         In this novel view of a shop sign, removing the scale constraint blurs the lettering. With all three constraints, the individual strokes remain distinct.</p>
       <div class="experiment">
@@ -227,7 +250,7 @@
   </section>
 
   <section id="citation" class="research-section" aria-labelledby="citation-title">
-    <h2 id="citation-title">Citation</h2>
+    <h2 id="citation-title"><span class="section-number">III.</span> Citation</h2>
     <p>T. Shi, B. Zhou, X. Ma, and K. Qian, “LIV-GSM: photorealistic LiDAR-Inertial-Visual Gaussian Mapping with a Unified Hybrid Map,”
       <cite>IEEE Internet of Things Journal</cite>, 2026. <a href="https://doi.org/10.1109/JIOT.2026.3768186">doi: 10.1109/JIOT.2026.3768186</a>.</p>
     <div class="bibtex">

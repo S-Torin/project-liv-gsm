@@ -1,5 +1,7 @@
 function setupMapPlayer(media) {
-  const video = media.querySelector('video');
+  const video = media.querySelector('template').content.querySelector('video');
+  const link = video.querySelector('a');
+  const desktopSrc = link.getAttribute('href');
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'map-play';
@@ -7,6 +9,18 @@ function setupMapPlayer(media) {
   const symbol = button.querySelector('path');
   let failed = false;
   let hideTimer;
+
+  // The full-width layout scales the page text and the original 45 px captions together.
+  // Keep an in-progress viewing session intact across resizes, even while paused.
+  function syncSource() {
+    if (!video.paused || video.currentTime > 0) return;
+    const desktop = document.documentElement.classList.contains('cover-desktop');
+    const src = desktop ? desktopSrc : video.dataset.fullSrc;
+    if (video.getAttribute('src') === src) return;
+    video.poster = desktop ? video.dataset.poster : video.dataset.fullPoster;
+    video.src = src;
+    link.href = src;
+  }
 
   function updateButton() {
     if (failed) {
@@ -66,6 +80,7 @@ function setupMapPlayer(media) {
   video.addEventListener('pause', updateButton);
   video.addEventListener('ended', () => {
     video.load();
+    syncSource();
     updateButton();
   });
   video.addEventListener('error', showRetry);
@@ -77,14 +92,16 @@ function setupMapPlayer(media) {
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) suspend();
   });
-  observer.observe(video);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) suspend();
   });
 
   updateButton();
-  media.append(button);
   video.controls = false;
+  // Resolve relative URLs in the live page when the cover selects the initial layout.
+  media.replaceChildren(video, button);
+  observer.observe(video);
+  return syncSource;
 }
 
 function setupBibtexCopy(button, code) {
@@ -102,7 +119,7 @@ function setupBibtexCopy(button, code) {
   });
 }
 
-document.querySelectorAll('.map-media').forEach(setupMapPlayer);
+const syncMapSources = Array.from(document.querySelectorAll('.map-media'), setupMapPlayer);
 setupBibtexCopy(document.querySelector('.copy-bibtex'), document.getElementById('bibtex'));
 
 function setupBookCover() {
@@ -127,6 +144,7 @@ function setupBookCover() {
     if (desktop !== activeDesktop) {
       activeDesktop = desktop;
       root.classList.toggle('cover-desktop', desktop);
+      for (const syncSource of syncMapSources) syncSource();
       if (!desktop) root.classList.remove('cover-manual', 'cover-open');
     }
     if (!desktop) return;

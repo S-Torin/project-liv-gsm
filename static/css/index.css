@@ -35,6 +35,10 @@ html {
   display: none;
 }
 
+.cover-overlay picture, .paper-masthead picture {
+  display: contents;
+}
+
 html.cover-desktop {
   #main-content {
     max-width: 1016px;
@@ -282,6 +286,7 @@ strong {
 
 .map-media {
   position: relative;
+  aspect-ratio: 16 / 9;
 }
 
 .map-media video {
@@ -297,6 +302,12 @@ strong {
   font: 400 2.65cqw/1.2 var(--heading-font);
   letter-spacing: -.015em;
   text-align: center;
+}
+
+.section-number {
+  margin-right: .18em;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 #hybrid-map-caption, .research-section p, .selection-methods {
@@ -362,8 +373,13 @@ strong {
   scroll-margin-top: var(--half-gap);
 }
 
-#overview, #methodology {
+#methodology {
+  margin-top: var(--half-gap);
   padding-bottom: var(--half-gap);
+}
+
+#overview {
+  scroll-margin-top: calc(2 * var(--half-gap));
 }
 
 .research-section article {
@@ -401,12 +417,8 @@ strong {
   text-wrap: pretty;
 }
 
-.system-diagram, .experiment, .bibtex {
+.system-diagram, #overview + p, .experiment, .bibtex {
   margin-top: 1.85cqw;
-}
-
-#overview {
-  margin-top: var(--half-gap);
 }
 
 .research-section img {

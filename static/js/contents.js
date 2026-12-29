@@ -7,7 +7,8 @@ let requestedIndex = -1;
 let reachedAnchor = false;
 
 function followFragment() {
-  requestedIndex = contentsLinks.findIndex((link) => link.hash === location.hash);
+  const hash = location.hash === '#overview' ? '#methodology' : location.hash;
+  requestedIndex = contentsLinks.findIndex((link) => link.hash === hash);
   reachedAnchor = false;
   markReadingPosition();
 }
