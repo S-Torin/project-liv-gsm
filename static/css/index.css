@@ -310,12 +310,9 @@ strong {
   font-weight: 500;
 }
 
-#hybrid-map-caption, .research-section p, .selection-methods {
+#hybrid-map-caption, .research-section p {
   font: 400 calc(100cqw * 45 / 1920)/1.4 var(--body-font);
   color: var(--text);
-}
-
-#hybrid-map-caption, .research-section p {
   text-align: justify;
   text-align-last: left;
   text-wrap: pretty;
@@ -396,26 +393,61 @@ strong {
   padding-inline: max(0px, 32px - (100vw - 100cqw) / 2);
 }
 
-.selection-methods {
+.selection-overview {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: .7em 1.45em;
-  margin: 1em 0 1.85cqw;
+  grid-template-columns: 500fr 480fr;
+  column-gap: calc(100% * 36 / 1016);
+  margin: 2.6cqw 0 3.1cqw;
 }
 
-.selection-methods dt {
-  font-weight: 600;
+.selection-overview img {
+  align-self: start;
+}
+
+#frame-selection-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .5em;
+  font: 400 calc(100cqw * 18 / 1016)/1.5 var(--body-font);
+  padding-block: .04em .23em;
+}
+
+#frame-selection-caption p {
+  font: inherit;
+  text-box: trim-both cap alphabetic;
+}
+
+#frame-selection-caption math {
+  font-size: 1.22em;
+  margin: 0;
+}
+
+#frame-selection-caption var {
+  font-family: math;
+}
+
+#frame-selection-caption sub {
+  line-height: 0;
+}
+
+.selection-methods {
+  margin-bottom: 1.85cqw;
+}
+
+.selection-methods p + p {
+  margin-top: .52em;
+}
+
+.selection-methods strong {
+  white-space: nowrap;
 }
 
 /* Match the three traces and their corresponding view columns. */
 .selection-methods .incremental { color: #60b4ff; }
 .selection-methods .random { color: #60d99b; }
 .selection-methods .covisibility-aware { color: #ff81b4; }
-
-.selection-methods dd {
-  margin: 0;
-  text-wrap: pretty;
-}
 
 .system-diagram, #overview + p, .experiment, .bibtex {
   margin-top: 1.85cqw;
@@ -529,8 +561,12 @@ html.cover-desktop {
     letter-spacing: -.016em;
   }
 
-  #hybrid-map-caption, .research-section p, .selection-methods {
+  #hybrid-map-caption, .research-section p {
     font: 400 18px/1.55 var(--body-font);
+  }
+
+  .selection-methods p {
+    line-height: 1.46;
   }
 
   .experiment figcaption {

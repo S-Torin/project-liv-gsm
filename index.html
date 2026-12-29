@@ -198,17 +198,38 @@
       <figure>
         <figcaption>
           <h3 id="frame-selection-title"><span class="section-number">II.B.</span> Covisibility-Aware Training Frame Selection</h3>
-          <p id="frame-selection-caption">During online Gaussian mapping, training frame selection determines how image supervision is distributed between newly observed and previously mapped regions.</p>
-          <dl class="selection-methods" id="selection-methods">
-            <dt class="incremental">Incremental</dt>
-            <dd>Training only on the latest frame focuses the optimization budget on the current view, yielding high online reconstruction fidelity.
-              However, neglecting earlier views can cause catastrophic forgetting and degrade reconstruction in previously mapped regions.</dd>
-            <dt class="random">Random</dt>
-            <dd>Uniform random sampling of historical keyframes mitigates catastrophic forgetting by revisiting earlier views.
-              The growing number of keyframes makes each new keyframe less likely to be sampled, slowing convergence in newly observed regions.</dd>
-            <dt class="covisibility-aware">Covisibility-Aware</dt>
-            <dd>Through covisibility-aware sampling, our method balances rapid convergence in newly observed regions with reconstruction fidelity in previously mapped regions.</dd>
-          </dl>
+          <div class="selection-overview">
+            <img src="./static/images/research/covisibility.webp" width="1286" height="825" loading="lazy" decoding="async"
+              alt="Covisibility-aware training frame selection diagram showing the current camera view, shared map voxels, and covisible historical keyframes.">
+            <div id="frame-selection-caption">
+              <p>Training must ensure convergence in new regions while preserving prior reconstruction.
+                We therefore propose a <strong>covisibility-aware sampling strategy</strong>.</p>
+              <math display="block" aria-label="Score s sub i equals the ratio V sub i over V sub c divided by the product of t sub i and PSNR sub i, and sampling probability p sub i equals s sub i divided by the sum of s sub j over all candidate keyframes j.">
+                <msub><mi>s</mi><mi>i</mi></msub><mo>=</mo>
+                <mfrac>
+                  <mrow><msub><mi>V</mi><mi>i</mi></msub><mo>/</mo><msub><mi>V</mi><mi>c</mi></msub></mrow>
+                  <mrow><msub><mi>t</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi>PSNR</mi><mi>i</mi></msub></mrow>
+                </mfrac>
+                <mo>,</mo><mspace width="1em"/>
+                <msub><mi>p</mi><mi>i</mi></msub><mo>=</mo>
+                <mfrac>
+                  <msub><mi>s</mi><mi>i</mi></msub>
+                  <mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>s</mi><mi>j</mi></msub></mrow>
+                </mfrac>
+              </math>
+              <p>Here <var>V<sub>i</sub></var> is the number of voxels visible in both the current frame and keyframe <var>i</var>,
+                and <var>V<sub>c</sub></var> is the total visible voxel count in the current frame.</p>
+              <p>Keyframe <var>i</var> has training count <var>t<sub>i</sub></var>, rendering quality PSNR<sub><var>i</var></sub>, and score <var>s<sub>i</sub></var>.
+                We sample 10 training frames per mapping iteration with probabilities <var>p<sub>i</sub></var>.</p>
+            </div>
+          </div>
+          <div class="selection-methods" id="selection-methods">
+            <p><strong class="incremental">Incremental.</strong> Training only on the latest frame maintains current-view reconstruction quality.
+              It can cause catastrophic forgetting and reduce reconstruction fidelity in previously mapped regions.</p>
+            <p><strong class="random">Random.</strong> Uniform random sampling of historical keyframes mitigates catastrophic forgetting by revisiting earlier views.
+              As keyframes accumulate, each new one is less likely to be sampled, slowing convergence in newly observed regions.</p>
+            <p><strong class="covisibility-aware">Covisibility-Aware.</strong> Through covisibility-aware sampling, our method balances rapid convergence in newly observed regions with reconstruction fidelity in previously mapped regions.</p>
+          </div>
         </figcaption>
         <div class="map-media">
           <template>
