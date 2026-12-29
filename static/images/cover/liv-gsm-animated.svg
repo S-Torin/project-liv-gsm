@@ -8,37 +8,29 @@
       <stop offset="100%" stop-color="#ffd049"/>
     </linearGradient>
 </defs>
+<!-- The first and last splines split one swing at its midpoint, preserving velocity across repeats. -->
 <path fill="url(#k3dwsun)" d="M86 17C71 71 39 108 5 147Q31 134 69 134Z">
   <animate attributeName="d" begin="0s" dur="4.8s" repeatCount="indefinite"
-    calcMode="spline" keyTimes="0;.08;.18;.27;.39;.49;.59;.75;.85;1"
-    keySplines=".36 0 .68 .64; .3 .29 .58 1; .36 0 .7 .62; .3 .32 .6 1;
-                .37 0 .68 .64; .3 .32 .6 1; .38 0 .6 1; .4 0 .64 1; .35 0 .56 1"
-    values="M86 17C71 71 39 108 5 147Q31 134 69 134Z;
-            M86 17C73 65 53 104 15 145Q34 132 69 134Z;
+    calcMode="spline" keyTimes="0;.125;.395;.635;.875;1"
+    keySplines=".315 .5 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .685 .5"
+    values="M86 17C66.5 65 44 102.5 16.5 144Q37 134 69 134Z;
             M86 17C74 67 59 99 31 139Q46 129 69 134Z;
-            M86 17C65 68 40 103 21 144Q41 131 69 134Z;
-            M86 17C59 63 29 106 2 149Q28 139 69 134Z;
-            M86 17C70 65 44 103 10 146Q30 133 69 134Z;
-            M86 17C73 70 51 105 20 143Q40 130 69 134Z;
             M86 17C65 66 33 109 3 148Q32 136 69 134Z;
-            M86 17C70 69 42 108 8 146Q32 133 69 134Z;
-            M86 17C71 71 39 108 5 147Q31 134 69 134Z"/>
+            M86 17C73 70 52 105 24 142Q41 130 69 134Z;
+            M86 17C59 63 29 106 2 149Q28 139 69 134Z;
+            M86 17C66.5 65 44 102.5 16.5 144Q37 134 69 134Z"/>
 </path>
+<!-- Start in the previous swing so the cyan sail follows by 0.24 s from the first frame. -->
 <path fill="url(#k3dwsea)" d="M121 33Q161 57 177 114Q145 108 107 129Z">
-  <animate attributeName="d" begin="0.24s" dur="4.8s" repeatCount="indefinite"
-    calcMode="spline" keyTimes="0;.08;.18;.27;.39;.49;.59;.75;.85;1"
-    keySplines=".36 0 .68 .64; .3 .29 .58 1; .36 0 .7 .62; .3 .32 .6 1;
-                .37 0 .68 .64; .3 .32 .6 1; .38 0 .6 1; .4 0 .64 1; .35 0 .56 1"
-    values="M121 33Q161 57 177 114Q145 108 107 129Z;
-            M121 33Q172 52 180 112Q146 104 107 129Z;
+  <animate attributeName="d" begin="-4.56s" dur="4.8s" repeatCount="indefinite"
+    calcMode="spline" keyTimes="0;.125;.395;.635;.875;1"
+    keySplines=".315 .5 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .685 .5"
+    values="M121 33Q155.5 59 168 114Q140.5 106.5 107 129Z;
             M121 33Q170 55 182 109Q150 102 107 129Z;
-            M121 33Q149 61 172 115Q146 110 107 129Z;
-            M121 33Q141 63 154 119Q131 111 107 129Z;
-            M121 33Q161 55 164 116Q136 107 107 129Z;
+            M121 33Q148 61 159 118Q135 111 107 129Z;
             M121 33Q168 55 181 111Q148 104 107 129Z;
-            M121 33Q152 59 167 117Q141 110 107 129Z;
-            M121 33Q164 55 179 113Q146 107 107 129Z;
-            M121 33Q161 57 177 114Q145 108 107 129Z"/>
+            M121 33Q141 63 154 119Q131 111 107 129Z;
+            M121 33Q155.5 59 168 114Q140.5 106.5 107 129Z"/>
 </path>
 <path fill="#F6FBFF" d="M97 13L115 1L95 138H164L151 157H76Z"/>
 <path fill="#F6FBFF" d="M9 162C65 194 120 155 186 166C142 166 77 212 9 162Z"/>
