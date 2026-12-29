@@ -188,13 +188,13 @@
           <p id="frame-selection-caption">During online Gaussian mapping, training frame selection determines how image supervision is distributed between newly observed and previously mapped regions.</p>
           <dl class="selection-methods" id="selection-methods">
             <dt class="incremental">Incremental</dt>
-            <dd>Restricting optimization to the latest frame excludes earlier keyframes from training, which can cause catastrophic forgetting and degrade reconstruction quality in previously mapped regions.</dd>
+            <dd>Training only on the latest frame focuses the optimization budget on the current view, yielding high online reconstruction fidelity.
+              However, neglecting earlier views can cause catastrophic forgetting and degrade reconstruction in previously mapped regions.</dd>
             <dt class="random">Random</dt>
-            <dd>As the keyframe set grows, uniform random sampling reduces the probability of selecting any given new keyframe.
-              With a fixed optimization budget, this slows convergence in newly observed regions.</dd>
+            <dd>Uniform random sampling of historical keyframes mitigates catastrophic forgetting by revisiting earlier views.
+              The growing number of keyframes makes each new keyframe less likely to be sampled, slowing convergence in newly observed regions.</dd>
             <dt class="covisibility-aware">Covisibility-Aware</dt>
-            <dd>LIV-GSM assigns higher sampling probabilities to historical keyframes that share more visible voxels with the current view.
-              This strategy focuses optimization on the current region while maintaining reconstruction quality in previously mapped regions.</dd>
+            <dd>Through covisibility-aware sampling, our method balances rapid convergence in newly observed regions with reconstruction fidelity in previously mapped regions.</dd>
           </dl>
         </figcaption>
         <div class="map-media">
