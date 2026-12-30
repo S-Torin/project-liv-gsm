@@ -9,30 +9,30 @@
     </linearGradient>
 </defs>
 <!-- The first and last splines split one swing at its midpoint, preserving velocity across repeats. -->
-<path fill="url(#k3dwsun)" d="M86 17C71 71 39 108 5 147Q31 134 69 134Z">
+<path fill="url(#k3dwsun)" d="M81 51C68.5 89 38 116 5 147Q31 134 69 134Z">
   <animate attributeName="d" begin="0s" dur="4.8s" repeatCount="indefinite"
     calcMode="spline" keyTimes="0;.125;.395;.635;.875;1"
     keySplines=".315 .5 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .685 .5"
-    values="M86 17C66.5 65 44 102.5 16.5 144Q37 134 69 134Z;
-            M86 17C74 67 59 99 31 139Q46 129 69 134Z;
-            M86 17C65 66 33 109 3 148Q32 136 69 134Z;
-            M86 17C73 70 52 105 24 142Q41 130 69 134Z;
-            M86 17C59 63 29 106 2 149Q28 139 69 134Z;
-            M86 17C66.5 65 44 102.5 16.5 144Q37 134 69 134Z"/>
+    values="M81 51C63.5 85 42.5 112 16.5 144Q37 134 69 134Z;
+            M81 51C71 86 57.5 109 31 139Q46 129 69 134Z;
+            M81 51C62 86 32 116 3 148Q32 136 69 134Z;
+            M81 51C70.5 89 51 113 24 142Q41 130 69 134Z;
+            M81 51C56 84 28 114 2 149Q28 139 69 134Z;
+            M81 51C63.5 85 42.5 112 16.5 144Q37 134 69 134Z"/>
 </path>
 <!-- Start in the previous swing so the cyan sail follows by 0.24 s from the first frame. -->
-<path fill="url(#k3dwsea)" d="M121 33Q161 57 177 114Q145 108 107 129Z">
+<path fill="url(#k3dwsea)" d="M117 62Q158 79 177 114Q145 108 107 129Z">
   <animate attributeName="d" begin="-4.56s" dur="4.8s" repeatCount="indefinite"
     calcMode="spline" keyTimes="0;.125;.395;.635;.875;1"
     keySplines=".315 .5 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .63 1; .37 0 .685 .5"
-    values="M121 33Q155.5 59 168 114Q140.5 106.5 107 129Z;
-            M121 33Q170 55 182 109Q150 102 107 129Z;
-            M121 33Q148 61 159 118Q135 111 107 129Z;
-            M121 33Q168 55 181 111Q148 104 107 129Z;
-            M121 33Q141 63 154 119Q131 111 107 129Z;
-            M121 33Q155.5 59 168 114Q140.5 106.5 107 129Z"/>
+    values="M117 62Q152.5 80 168 114Q140.5 106.5 107 129Z;
+            M117 62Q167 77 182 109Q150 102 107 129Z;
+            M117 62Q145 82 159 118Q135 111 107 129Z;
+            M117 62Q165 77 181 111Q148 104 107 129Z;
+            M117 62Q138 83 154 119Q131 111 107 129Z;
+            M117 62Q152.5 80 168 114Q140.5 106.5 107 129Z"/>
 </path>
-<path fill="#F6FBFF" d="M97 13L115 1L95 138H164L151 157H76Z"/>
+<path fill="#F6FBFF" d="M91.5 51L109.5 39L95 138H164L151 157H76Z"/>
 <path fill="#F6FBFF" d="M9 162C65 194 120 155 186 166C142 166 77 212 9 162Z"/>
 <g transform="matrix(1 0 -.145 1 30.765 0)">
 <path transform="translate(174 57)" fill="#F6FBFF" d="M0 0H20V100H0Z"/>

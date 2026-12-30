@@ -8,9 +8,9 @@
       <stop offset="100%" stop-color="#ffd049"/>
     </linearGradient>
 </defs>
-<path fill="url(#k3dwsun)" d="M86 17C71 71 39 108 5 147Q31 134 69 134Z"/>
-<path fill="url(#k3dwsea)" d="M121 33Q161 57 177 114Q145 108 107 129Z"/>
-<path fill="#F6FBFF" d="M97 13L115 1L95 138H164L151 157H76Z"/>
+<path fill="url(#k3dwsun)" d="M81 51C68.5 89 38 116 5 147Q31 134 69 134Z"/>
+<path fill="url(#k3dwsea)" d="M117 62Q158 79 177 114Q145 108 107 129Z"/>
+<path fill="#F6FBFF" d="M91.5 51L109.5 39L95 138H164L151 157H76Z"/>
 <path fill="#F6FBFF" d="M9 162C65 194 120 155 186 166C142 166 77 212 9 162Z"/>
 <g transform="matrix(1 0 -.145 1 30.765 0)">
 <path transform="translate(174 57)" fill="#F6FBFF" d="M0 0H20V100H0Z"/>
