@@ -2,7 +2,7 @@
 
 This repository hosts the [LIV-GSM project website](https://s-torin.github.io/project-liv-gsm/).
 
-If you use LIV-GSM in your work, please cite the [paper](https://doi.org/10.1109/JIOT.2026.3768186).
+Read the [Author Accepted Manuscript (PDF)](static/papers/LIV-GSM-AAM.pdf) or the [published article on IEEE Xplore](https://ieeexplore.ieee.org/document/11867129/). Please cite the published article.
 
 ```bibtex
 @article{liv-gsm,
@@ -15,4 +15,6 @@ If you use LIV-GSM in your work, please cite the [paper](https://doi.org/10.1109
 ```
 
 # Website License
+
+The website license excludes the [Author Accepted Manuscript](static/papers/LIV-GSM-AAM.pdf) (© 2026 IEEE, see its first page for reuse terms) and the [IEEE logo](https://ieee-iotj.org/wp-content/uploads/2017/07/ieee-logo-black.png), a trademark of IEEE.
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This repo is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.

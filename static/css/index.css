@@ -143,6 +143,15 @@ html.cover-desktop {
   }
 }
 
+.ieee-logo {
+  width: auto;
+  height: 1.1em;
+}
+
+.cover-action:not(:hover, :focus-visible) .ieee-logo {
+  filter: invert(1);
+}
+
 .icon {
   display: inline-block;
   flex: none;
