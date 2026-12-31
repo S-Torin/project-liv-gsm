@@ -146,6 +146,7 @@ html.cover-desktop {
 .ieee-logo {
   width: auto;
   height: .88em;
+  margin: .16em .5em;
 }
 
 .cover-action:not(:hover, :focus-visible) .ieee-logo {
